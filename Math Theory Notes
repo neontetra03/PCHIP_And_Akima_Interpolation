@@ -1,0 +1,18 @@
+REAL-WORLD EXAMPLE OF INTERPOLATION, INFLECTION POINTS
+``Our evaluation of different interpolation algorithms on real ESPRESSO observations, 
+which span a single night, shows a striking amplitude of residuals, 
+with the same dataset presenting up to 10 m s−1 differences when altering the interpolation algorithm. 
+In the results of this paper, we find that S/N plays a significant role in the RV residuals that we retrieve, 
+with the choice of interpolation algorithm playing a bigger factor in the noisier dataset. 
+This can be interpreted as the noisier spectra (lower S/N) having more inflection points due to noise, 
+consequently increasing the number of locations in which the assumptions of the interpolation play a more significant role. 
+Once again, this shows that our current methods for the interpolation of stellar spectra are 
+not capable of properly modelling the spectral lines 
+when we have a small BERV excursion, e.g. BERV variations comparable to the pixel size. 
+Thus, it is very likely that interpolation-induced artefacts can explain 
+a part of the quasi-linear trend reported by Silva et al. (2025), 
+despite the difference in the overall systematic profile. 
+As our simulations do not reveal the same amplitude of signals at comparable S/N values 
+(e.g. at an S/N of 78 we no longer find a m s−1 contamination in the simulations), 
+it is difficult to support that the quasi-linear trend is purely introduced by interpolation artefacts.''
+https://www.aanda.org/articles/aa/full_html/2026/08/aa58409-25/aa58409-25.html
