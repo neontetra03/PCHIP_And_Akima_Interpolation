@@ -16,3 +16,11 @@ As our simulations do not reveal the same amplitude of signals at comparable S/N
 (e.g. at an S/N of 78 we no longer find a m s−1 contamination in the simulations), 
 it is difficult to support that the quasi-linear trend is purely introduced by interpolation artefacts.''
 https://www.aanda.org/articles/aa/full_html/2026/08/aa58409-25/aa58409-25.html
+
+
+FAKHOURI, Radiation Glass, Quotes
+"Akima interpolation is known for managing irregular spacing without adding artificial oscillations. It works well when the data changes gradually."
+PCHIP .. "is crucial when the physical parameter is not expected to change sharply."
+INTERNSHIP CONNECTION
+"while recent investigations have expanded the variety of oxide-modified glasses and characterized their discrete shielding performance, 
+there is a lack of predictive tools that can reliably estimate continuous shielding responses across energy spectra for such materials."
