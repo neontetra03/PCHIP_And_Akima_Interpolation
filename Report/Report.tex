@@ -50,18 +50,14 @@ it contains a root, and shrink this interval step by step. The simplest such met
 halves the interval in every step; the methods above use cleverer guesses (for example by fitting
 a curve through known points) to converge much faster, while still keeping the root safely inside
 the interval.}
+\paragraph{Sentence }
 \paragraph{Interpolation constructs a function that passes exactly through given data points (xi, yi). The
 three interpolation methods above all use a cubic polynomial between each pair of neighboring
 points; they differ in how they choose the slopes at the data points. A cubic spline makes the
 whole curve twice continuously differentiable, which gives a very smooth curve but can overshoot.
 PCHIP chooses the slopes so that the curve does not overshoot monotone data, and Akima's
 method chooses them from nearby points only, which reduces wiggles near outliers.}
-\paragraph{A matrix decomposition writes a matrix as a product of simpler matrices, for example A = QR
-with Q orthogonal and R upper triangular, A = LU with L lower and U upper triangular, or
-A = U SV T (the SVD). These decompositions are the workhorses behind solving linear systems,
-least-squares fitting and data compression. Different algorithms for the same decomposition can
-behave very differently in floating-point arithmetic: for example, classical Gram-Schmidt can
-lose the orthogonality of Q, while Householder reflections keep it}
+\paragraph{Sentence }
 \subsection{AssignmentGoal}
 \begin{quote} 
 In class we have used library functions to interpolate data, find roots and decompose matrices,
@@ -71,6 +67,7 @@ least two methods within that theme, explain how each one works, present its pse
 implement it yourself in Python, and compare your implementation with the version available
 in a package such as NumPy or SciPy.
 \end{quote}
+\paragraph{Sentence }
 
 \section{PCHIP} 
 \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
@@ -98,10 +95,10 @@ with the library version.}
 
 
 \section{AI Use Disclosure} 
-\subsection{Brenden}
+\subsection{Brenden TODO}
 \paragraph{}
 
-\section{Credits}
+\section{Author Contributions}
 \subsection{Toma}
 \begin{enumerate}
     \item{PCHIP Object Oreinted Code}
@@ -125,6 +122,6 @@ with the library version.}
 
 
 \section{References}
-
+\paragraph{Toma TODO}
 
 \end{document}
