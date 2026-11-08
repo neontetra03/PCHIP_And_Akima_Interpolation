@@ -3,14 +3,15 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{graphicx}
-\usepackage{booktabs}
+% \usepackage{booktabs}
 \usepackage{hyperref}
 \usepackage{xcolor}
-\usepackage{soul}
-\usepackage{siunitx}
+% \usepackage{soul}
+% \usepackage{siunitx}
 \usepackage[style=numeric]{biblatex}
 \addbibresource{../References/refs.bib}
 \usepackage{spverbatim}
+\usepackage{parskip}
 \renewenvironment{verbatim}{\spverbatim}{\endspverbatim}
 % % TABLE TEMPLATE
 % \begin{tabular}{ l c r }
@@ -47,91 +48,97 @@
 \maketitle
 
 \section{Introduction}
-\subsection{Assignment Background}
-\paragraph{Interpolation constructs a function that passes exactly through given data points (xi, yi). The
-three interpolation methods above all use a cubic polynomial between each pair of neighboring
-points; they differ in how they choose the slopes at the data points. A cubic spline makes the
-whole curve twice continuously differentiable, which gives a very smooth curve but can overshoot.
-PCHIP chooses the slopes so that the curve does not overshoot monotone data, and Akima's
-method chooses them from nearby points only, which reduces wiggles near outliers.}
-\paragraph{
-Interpolaion is estimating the value of a point between the known points of a dataset.
-Interpolation methods are different approaches to defina a continuous function $p(x)$ on the intervals between known points.
-Both PCHIP and AKIMA interpolation methods create a piecewise cubic polynomial function,
-but they differ in over/under-shooting the exact dataset's behavior at known points.
-%TODO perhaps add something about linear/other interpolation methods
-    }
-\subsection{AssignmentGoal}
-\begin{quote}
-In class we have used library functions to interpolate data, find roots and decompose matrices,
-usually without looking at what happens inside them. In this project you will open these black
-4 boxes. You will choose one theme from the list below (for example interpolation) and at
-least two methods within that theme, explain how each one works, present its pseudocode,
-implement it yourself in Python, and compare your implementation with the version available
-in a package such as NumPy or SciPy.
-\end{quote}
-\paragraph{Sentence about why we are coding this etc }
+    \subsection{Assignment Background}
+        \begin{quote}Interpolation constructs a function that passes exactly through given data points (xi, yi). The
+        three interpolation methods above all use a cubic polynomial between each pair of neighboring
+        points; they differ in how they choose the slopes at the data points. A cubic spline makes the
+        whole curve twice continuously differentiable, which gives a very smooth curve but can overshoot.
+        PCHIP chooses the slopes so that the curve does not overshoot monotone data, and Akima's
+        method chooses them from nearby points only, which reduces wiggles near outliers.\end{quote}
+
+        Interpolation is estimating the value of a point between the known points of a dataset.
+        A local application of mathematical interpolation could bepredicting atomic behavior in nuclear glass diffusion studies. \cite{FAKHOURI2026104232}
+
+        Interpolation methods are different approaches to define a a continuous function $p(x)$ on the intervals between known points.
+
+        Both PCHIP and AKIMA interpolation methods create a piecewise cubic polynomial function,
+        but they differ in over/under-shooting the exact dataset's behavior at known points. \cite{Sayyad2026Interpolation}
+        %TODO perhaps add something about linear/other interpolation methods
+
+    \subsection{AssignmentGoal}
+    \begin{quote}
+    In class we have used library functions to interpolate data, find roots and decompose matrices,
+    usually without looking at what happens inside them. In this project you will open these black
+    4 boxes. You will choose one theme from the list below (for example interpolation) and at
+    least two methods within that theme, explain how each one works, present its pseudocode,
+    implement it yourself in Python, and compare your implementation with the version available
+    in a package such as NumPy or SciPy.
+    \end{quote}
+    \paragraph{Sentence about why we are coding this etc }
 
 \section{PCHIP}
-\subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
-\paragraph{P.C.H.I.P stands for:}
-\begin{enumerate}
-    \item Piecewise -
-    \item Cubic -
-    \item Hermite -
-    \item Interpolation
-\end{enumerate}
+    \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
+P.C.H.I.P stands for:
+    \begin{enumerate}
+        \item Piecewise - Data is divided into intervals with a seperate function between points.
+        \item Cubic - Each polynomial function is of degree three, $p(x) = ax**3+bx**2+cx+d$.
+        \item Hermite - The mathematical algorithm for the curve's shape.
+        \item Interpolation
+    \end{enumerate}
+   Hermatic
 
-\subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
-\paragraph{}
-\subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results
-with the library version.}
-\paragraph{}
-\subsection{(Bonus) Construct an example where one of your methods fails or struggles, and explain
-why.}
-\paragraph{This is where I want to talk about program efficiency}
+
+    \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
+    \paragraph{}
+    \subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results
+    with the library version.}
+    \paragraph{}
+    \subsection{(Bonus) Construct an example where one of your methods fails or struggles, and explain
+    why.}
+    \paragraph{This is where I want to talk about program efficiency}
 
 
 \section{AKIMA}
-\subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
-\paragraph{1-2 full sentences, use wikipedia article. Cite something other wikipedia}
-\subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
-\paragraph{Paste your pseudocode here, the pseudocode should be full sentences, so we can get away with less lines.}
-\subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results
-with the library version.}
-\paragraph{TODO: write class code and check it}
-\subsection{Bonus, Cubic Spline}
-\paragraph{TODO: write class code and check it}
+    \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
+    \paragraph{1-2 full sentences, use wikipedia article. Cite something other wikipedia}
+    \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
+    \paragraph{Paste your pseudocode here, the pseudocode should be full sentences, so we can get away with less lines.}
+    \subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results
+    with the library version.}
+    \paragraph{TODO: write class code and check it}
+    \subsection{Bonus, Cubic Spline}
+    \paragraph{TODO: write class code and check it}
 
 
 \section{AI Use Disclosure}
-\subsection{Brenden TODO}
-\paragraph{}
+    \subsection{Brenden TODO}
+    \paragraph{}
 
 \section{Author Contributions}
-\subsection{Toma}
-\begin{enumerate}
-    \item{PCHIP Object Oreinted Code}
-    \item {PCHIP PseudoCode}
-    \item {PCHIP Report Information}
-    \item {Github Setup}
-    \item {Comparison Bonus Question}
-    \item {Research about Interpolation}
-    \item {References}
-\end{enumerate}
-\subsection{Brenden}
-\begin{enumerate}
-    \item {AKIMA Code}
-    \item {AKIMA PseudoCode}
-    \item {AKIMA Report Information}
-    \item {CUBIC SPLINE Bonus Question}
-    \item {Research about Implementation}
-    \item {AI Disclosure}
-    \item {Introduction}
-\end{enumerate}
+    \subsection{Toma}
+    \begin{enumerate}
+        \item{PCHIP Object Oreinted Code}
+        \item {PCHIP PseudoCode}
+        \item {PCHIP Report Information}
+        \item {Github Setup}
+        \item {Comparison Bonus Question}
+        \item {Research about Interpolation}
+        \item {References}
+    \end{enumerate}
+    \subsection{Brenden}
+    \begin{enumerate}
+        \item {AKIMA Code}
+        \item {AKIMA PseudoCode}
+        \item {AKIMA Report Information}
+        \item {CUBIC SPLINE Bonus Question}
+        \item {Research about Implementation}
+        \item {AI Disclosure}
+        \item {Introduction}
+    \end{enumerate}
 
 
 \section{References}
 \nocite{*}
 \printbibliography
+\href{../References/interpolation_ideas.pdf}{* File available in Repository References/Interpolation Ideas}
 \end{document}
