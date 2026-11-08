@@ -8,7 +8,10 @@
 \usepackage{xcolor}
 \usepackage{soul}
 \usepackage{siunitx}
-
+\usepackage[style=numeric]{biblatex}
+\addbibresource{../References/refs.bib}
+\usepackage{spverbatim}
+\renewenvironment{verbatim}{\spverbatim}{\endspverbatim}
 % % TABLE TEMPLATE
 % \begin{tabular}{ l c r }
 %   Left Column & Centered Column & Right Column \\
@@ -27,12 +30,12 @@
 
 % % LIST TEMPLATE
 % \begin{enumerate}
-% \item 
+% \item
 % \end{enumerate}
 
 % % QUOTE TEMPLATE
 % \begin{quote}
-% \item 
+% \item
 % \end{quote}
 
 \title{\textbf{PCHIP and Akima Interpolation: Program Efficiency Analysis in Python}}
@@ -41,25 +44,25 @@
 
 \begin{document}
 \sloppy
-\maketitle 
+\maketitle
 
-\section{Introduction} 
+\section{Introduction}
 \subsection{Assignment Background}
-\paragraph{All three root-finding methods above start from an interval [a, b] on which f changes sign, so that
-it contains a root, and shrink this interval step by step. The simplest such method, bisection,
-halves the interval in every step; the methods above use cleverer guesses (for example by fitting
-a curve through known points) to converge much faster, while still keeping the root safely inside
-the interval.}
-\paragraph{Sentence }
 \paragraph{Interpolation constructs a function that passes exactly through given data points (xi, yi). The
 three interpolation methods above all use a cubic polynomial between each pair of neighboring
 points; they differ in how they choose the slopes at the data points. A cubic spline makes the
 whole curve twice continuously differentiable, which gives a very smooth curve but can overshoot.
 PCHIP chooses the slopes so that the curve does not overshoot monotone data, and Akima's
 method chooses them from nearby points only, which reduces wiggles near outliers.}
-\paragraph{Sentence }
+\paragraph{
+Interpolaion is estimating the value of a point between the known points of a dataset.
+Interpolation methods are different approaches to defina a continuous function $p(x)$ on the intervals between known points.
+Both PCHIP and AKIMA interpolation methods create a piecewise cubic polynomial function,
+but they differ in over/under-shooting the exact dataset's behavior at known points.
+%TODO perhaps add something about linear/other interpolation methods
+    }
 \subsection{AssignmentGoal}
-\begin{quote} 
+\begin{quote}
 In class we have used library functions to interpolate data, find roots and decompose matrices,
 usually without looking at what happens inside them. In this project you will open these black
 4 boxes. You will choose one theme from the list below (for example interpolation) and at
@@ -67,11 +70,18 @@ least two methods within that theme, explain how each one works, present its pse
 implement it yourself in Python, and compare your implementation with the version available
 in a package such as NumPy or SciPy.
 \end{quote}
-\paragraph{Sentence }
+\paragraph{Sentence about why we are coding this etc }
 
-\section{PCHIP} 
+\section{PCHIP}
 \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
-\paragraph{}
+\paragraph{P.C.H.I.P stands for:}
+\begin{enumerate}
+    \item Piecewise -
+    \item Cubic -
+    \item Hermite -
+    \item Interpolation
+\end{enumerate}
+
 \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
 \paragraph{}
 \subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results
@@ -82,7 +92,7 @@ why.}
 \paragraph{This is where I want to talk about program efficiency}
 
 
-\section{AKIMA} 
+\section{AKIMA}
 \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
 \paragraph{1-2 full sentences, use wikipedia article. Cite something other wikipedia}
 \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
@@ -94,7 +104,7 @@ with the library version.}
 \paragraph{TODO: write class code and check it}
 
 
-\section{AI Use Disclosure} 
+\section{AI Use Disclosure}
 \subsection{Brenden TODO}
 \paragraph{}
 
@@ -122,6 +132,6 @@ with the library version.}
 
 
 \section{References}
-\paragraph{Toma TODO}
-
+\nocite{*}
+\printbibliography
 \end{document}
