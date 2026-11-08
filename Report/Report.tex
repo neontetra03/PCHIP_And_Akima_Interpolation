@@ -79,15 +79,19 @@
 \section{PCHIP}
     \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
         P.C.H.I.P stands for:
-        \begin{enumerate}
-            \item Piecewise - Data is divided into intervals with a seperate function between points.
-            \item Cubic - Each polynomial function is of degree three, $p(x) = ax**3+bx**2+cx+d$.
-            \item Hermite - The mathematical algorithm for the curve's shape.
-            \item Interpolation
-        \end{enumerate}
-        atic
-
-
+        \begin{description}
+            \item [Piecewise] - Data is divided into intervals with a seperate function between points.
+            \item [Cubic] - Third degree polynomial base: $\text{A}x^3+\text{B}x^2+\text{C}x+\text{D}$.
+            \item [Hermite] - The mathematical algorithm for the curve's shape.
+            \item [Interpolation]
+        \end{description}
+        This method requires a monotone dataset, meaning the data follows the same increasing/decreasing trend without oscilation.
+        \begin{figure}[h]
+          \centering
+          \includegraphics[width=0.65\linewidth]{monotonicity.png}
+          \caption{Example of monotone behavior}
+          \label{fig:formulas}
+        \end{figure}
     \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
     \paragraph{}
     \subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results

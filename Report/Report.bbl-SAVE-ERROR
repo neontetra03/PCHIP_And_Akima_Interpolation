@@ -197,6 +197,35 @@
       \field{year}{2026}
       \field{dateera}{ce}
     \endentry
+    \entry{scikitLearnMonotonicConstraints}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=2ad72e574157d613a63fe8732cf468a8}{%
+           family={{scikit-learn developers}},
+           familyi={s\bibinitperiod}}}%
+      }
+      \strng{namehash}{2ad72e574157d613a63fe8732cf468a8}
+      \strng{fullhash}{2ad72e574157d613a63fe8732cf468a8}
+      \strng{fullhashraw}{2ad72e574157d613a63fe8732cf468a8}
+      \strng{bibnamehash}{2ad72e574157d613a63fe8732cf468a8}
+      \strng{authorbibnamehash}{2ad72e574157d613a63fe8732cf468a8}
+      \strng{authornamehash}{2ad72e574157d613a63fe8732cf468a8}
+      \strng{authorfullhash}{2ad72e574157d613a63fe8732cf468a8}
+      \strng{authorfullhashraw}{2ad72e574157d613a63fe8732cf468a8}
+      \field{sortinit}{s}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{scikit-learn documentation}
+      \field{title}{Monotonic Constraints}
+      \field{year}{2025}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html
+      \endverb
+      \verb{url}
+      \verb https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
