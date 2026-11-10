@@ -19,6 +19,40 @@
 
 \refsection{0}
   \datalist[entry]{nty/global//global/global/global}
+    \entry{akima1970}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=416a0f15decd421235aeeaa0e45ebb2e}{%
+           family={Akima},
+           familyi={A\bibinitperiod},
+           given={Hiroshi},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{fullhash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{fullhashraw}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{bibnamehash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{authorbibnamehash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{authornamehash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{authorfullhash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{authorfullhashraw}{416a0f15decd421235aeeaa0e45ebb2e}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the ACM}
+      \field{number}{4}
+      \field{title}{A New Method of Interpolation and Smooth Curve Fitting Based on Local Procedures}
+      \field{volume}{17}
+      \field{year}{1970}
+      \field{pages}{589\bibrangedash 602}
+      \range{pages}{14}
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/321607.321609
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/321607.321609
+      \endverb
+    \endentry
     \entry{wikipediaAkima}{misc}{}{}
       \name{author}{1}{}{%
         {{hash=c2897d4738d8fd643743ca427344b1f3}{%

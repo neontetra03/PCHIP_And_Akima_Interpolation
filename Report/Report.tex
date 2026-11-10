@@ -120,12 +120,22 @@
     why.}
     \paragraph{This is where I want to talk about program efficiency}
 
-
+\newpage
 \section{AKIMA}
     \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
-    \paragraph{1-2 full sentences, use wikipedia article. Cite something other wikipedia}
+    Akima interpolation is a piecewise cubic interpolation method that estimates the derivative at 
+    each data point using a weighted average of neighboring slopes. By relying on local slope changes, 
+    it produces a smooth curve while reducing unwanted oscillations \cite{akima1970}.
     \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
-    \paragraph{Paste your pseudocode here, the pseudocode should be full sentences, so we can get away with less lines.}
+    \begin{enumerate}
+    \item Initialize the data points $(x,y)$ and the necessary storage arrays.
+    \item Calculate the linear slopes between each pair of consecutive data points.
+    \item Estimate the tangent slopes at each data point using weighted averages of neighboring linear slopes.
+    \item Use the linear and tangent slopes to calculate the coefficients of the cubic interpolation polynomial for each interval.
+    \item Generate a set of evaluation points within each interval of the original data.
+    \item Evaluate the corresponding cubic interpolation polynomial at each generated point.
+    \item Plot the original data points and the resulting Akima interpolation curve.
+    \end{enumerate}
     \subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results
     with the library version.}
     \paragraph{TODO: write class code and check it}
