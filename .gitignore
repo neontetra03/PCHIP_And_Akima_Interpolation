@@ -218,3 +218,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+#MACBOOK
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/settings.json
+.vscode/
+
+#LATEX
+.aux
+.bbl
+.bbl-SAVE-ERROR
+.bcf
+.bcf-SAVE-ERROR
+.blg
+.fdb_latexmk
+.fls
+.out
+.run.xml
+.synctex.gz

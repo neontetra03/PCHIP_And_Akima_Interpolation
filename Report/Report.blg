@@ -1,0 +1,20 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'Report.blg'
+[75] biber-MSWIN64:342> INFO - === 
+[100] Biber.pm:421> INFO - Reading 'Report.bcf'
+[171] Biber.pm:999> INFO - Using all citekeys in bib section 0
+[181] Biber.pm:4487> INFO - Processing section 0
+[188] Biber.pm:4678> INFO - Looking for bibtex file '../References/refs.bib' for section 0
+[224] bibtex.pm:1713> INFO - LaTeX decoding ...
+[233] bibtex.pm:1519> INFO - Found BibTeX data source '../References/refs.bib'
+[277] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[277] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[277] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'en-US'
+[277] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[286] bbl.pm:676> INFO - Writing 'Report.bbl' with encoding 'UTF-8'
+[289] bbl.pm:779> INFO - Output to Report.bbl
+[289] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\Brenden\AppData\Local\Temp\biber_tmp_dePa\8fe4c9854184545302f21ebf0d47516c_12740.utf8, line 27, warning: 20 characters of junk seen at toplevel
+[289] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\Brenden\AppData\Local\Temp\biber_tmp_dePa\8fe4c9854184545302f21ebf0d47516c_12740.utf8, line 34, warning: 23 characters of junk seen at toplevel
+[289] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\Brenden\AppData\Local\Temp\biber_tmp_dePa\8fe4c9854184545302f21ebf0d47516c_12740.utf8, line 45, warning: 23 characters of junk seen at toplevel
+[289] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\Brenden\AppData\Local\Temp\biber_tmp_dePa\8fe4c9854184545302f21ebf0d47516c_12740.utf8, line 54, warning: 23 characters of junk seen at toplevel
+[289] Biber.pm:134> INFO - WARNINGS: 4

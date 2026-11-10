@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+% \usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+% \usepackage{soul}
+% \usepackage{siunitx}
+\usepackage[style=numeric]{biblatex}
+\addbibresource{../References/refs.bib}
+\usepackage{spverbatim}
+\usepackage{parskip}
+\renewenvironment{verbatim}{\spverbatim}{\endspverbatim}
+% % TABLE TEMPLATE
+% \begin{tabular}{ l c r }
+%   Left Column & Centered Column & Right Column \\
+%   \hline
+%   Row 1, Cell 1 & Row 1, Cell 2 & Row 1, Cell 3 \\
+%   Row 2, Cell 1 & Row 2, Cell 2 & Row 2, Cell 3 \\
+% \end{tabular}
+
+% % IMAGE TEMPLATE
+% \begin{figure}[h]
+%   \centering
+%   \includegraphics[width=0.65\linewidth]{activityI_formulas.png}
+%   \caption{Formulas to reproduce.}
+%   \label{fig:formulas}
+% \end{figure}
+
+% % LIST TEMPLATE
+% \begin{enumerate}
+% \item
+% \end{enumerate}
+
+% % QUOTE TEMPLATE
+% \begin{quote}
+% \item
+% \end{quote}
+
+\title{\textbf{PCHIP and Akima Interpolation: Program Efficiency Analysis in Python}}
+\author{$\curlyeqprec$ Toma Ara, Brenden Clapp$\curlyeqsucc$}
+\date{\today}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Introduction}
+    \subsection{Assignment Background}
+        \begin{quote}Interpolation constructs a function that passes exactly through given data points (xi, yi). The
+        three interpolation methods above all use a cubic polynomial between each pair of neighboring
+        points; they differ in how they choose the slopes at the data points. A cubic spline makes the
+        whole curve twice continuously differentiable, which gives a very smooth curve but can overshoot.
+        PCHIP chooses the slopes so that the curve does not overshoot monotone data, and Akima's
+        method chooses them from nearby points only, which reduces wiggles near outliers.\end{quote}
+
+        Interpolation is estimating the value of a point between the known points of a dataset.
+        A local application of mathematical interpolation could bepredicting atomic behavior in nuclear glass diffusion studies. \cite{FAKHOURI2026104232}
+
+        Interpolation methods are different approaches to define a a continuous function $p(x)$ on the intervals between known points.
+
+        Both PCHIP and AKIMA interpolation methods create a piecewise cubic polynomial function,
+        but they differ in over/under-shooting the exact dataset's behavior at known points. \cite{Sayyad2026Interpolation}
+        %TODO perhaps add something about linear/other interpolation methods
+
+    \subsection{AssignmentGoal}
+    \begin{quote}
+    In class we have used library functions to interpolate data, find roots and decompose matrices,
+    usually without looking at what happens inside them. In this project you will open these black
+    4 boxes. You will choose one theme from the list below (for example interpolation) and at
+    least two methods within that theme, explain how each one works, present its pseudocode,
+    implement it yourself in Python, and compare your implementation with the version available
+    in a package such as NumPy or SciPy.
+    \end{quote}
+    \paragraph{Sentence about why we are coding this etc }
+
+\section{PCHIP}
+    \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
+        P.C.H.I.P stands for:
+        \begin{description}
+            \item [Piecewise] - Data is divided into intervals with a seperate function between points.
+            \item [Cubic] - Third degree polynomial base: $\text{A}x^3+\text{B}x^2+\text{C}x+\text{D}$.
+            \item [Hermite] - The mathematical algorithm for the curve's shape.
+            \item [Interpolation]
+        \end{description}
+        This method requires a monotone dataset, meaning the data follows the same increasing/decreasing trend without oscilation.
+        \begin{figure}[h]
+          \centering
+          \includegraphics[width=0.65\linewidth]{monotonicity.png}
+          \caption{Example of monotone behavior}
+          \label{fig:formulas}
+        \end{figure}
+    \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
+    \paragraph{}
+    \subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results
+    with the library version.}
+    \paragraph{}
+    \subsection{(Bonus) Construct an example where one of your methods fails or struggles, and explain
+    why.}
+    \paragraph{This is where I want to talk about program efficiency}
+
+\newpage
+\section{AKIMA}
+    \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
+    Akima interpolation is a piecewise cubic interpolation method that estimates the derivative at 
+    each data point using a weighted average of neighboring slopes. By relying on local slope changes, 
+    it produces a smooth curve while reducing unwanted oscillations \cite{akima1970}.
+    \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
+    \begin{enumerate}
+    \item Initialize the data points $(x,y)$ and the necessary storage arrays.
+    \item Calculate the linear slopes between each pair of consecutive data points.
+    \item Estimate the tangent slopes at each data point using weighted averages of neighboring linear slopes.
+    \item Use the linear and tangent slopes to calculate the coefficients of the cubic interpolation polynomial for each interval.
+    \item Generate a set of evaluation points within each interval of the original data.
+    \item Evaluate the corresponding cubic interpolation polynomial at each generated point.
+    \item Plot the original data points and the resulting Akima interpolation curve.
+    \end{enumerate}
+    \subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results
+    with the library version.}
+    \paragraph{TODO: write class code and check it}
+    \subsection{Bonus, Cubic Spline}
+    \paragraph{TODO: write class code and check it}
+
+
+\section{AI Use Disclosure}
+    \subsection{Brenden TODO}
+    \paragraph{}
+
+\section{Author Contributions}
+    \subsection{Toma}
+    \begin{enumerate}
+        \item{PCHIP Object Oreinted Code}
+        \item {PCHIP PseudoCode}
+        \item {PCHIP Report Information}
+        \item {Github Setup}
+        \item {Comparison Bonus Question}
+        \item {Research about Interpolation}
+        \item {References}
+    \end{enumerate}
+    \subsection{Brenden}
+    \begin{enumerate}
+        \item {AKIMA Code}
+        \item {AKIMA PseudoCode}
+        \item {AKIMA Report Information}
+        \item {CUBIC SPLINE Bonus Question}
+        \item {Research about Implementation}
+        \item {AI Disclosure}
+        \item {Introduction}
+    \end{enumerate}
+
+
+\section{References}
+\nocite{*}
+\printbibliography
+\href{../References/interpolation_ideas.pdf}{* File available in Repository References/Interpolation Ideas}
+\end{document}
