@@ -1,17 +1,18 @@
 \documentclass[11pt]{article}
 \usepackage[margin=0.75in]{geometry}
 \usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{graphicx}
+\usepackage{amssymb} % math symbols
+\usepackage{graphicx} % images
 % \usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{xcolor}
-% \usepackage{soul}
+\usepackage{hyperref}  % url links
+% \usepackage{xcolor} % colors for graphs or visuals
+% \usepackage{soul} #highlighting text
 % \usepackage{siunitx}
 \usepackage[style=numeric]{biblatex}
 \addbibresource{../References/refs.bib}
-\usepackage{spverbatim}
+\usepackage{spverbatim} % wraps text
 \usepackage{parskip}
+\usepackage{float} % anchors images
 \renewenvironment{verbatim}{\spverbatim}{\endspverbatim}
 % % TABLE TEMPLATE
 % \begin{tabular}{ l c r }
@@ -77,21 +78,24 @@
     \paragraph{Sentence about why we are coding this etc }
 
 \section{PCHIP}
-    \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
-        P.C.H.I.P stands for:
-        \begin{description}
-            \item [Piecewise] - Data is divided into intervals with a seperate function between points.
-            \item [Cubic] - Third degree polynomial base: $\text{A}x^3+\text{B}x^2+\text{C}x+\text{D}$.
-            \item [Hermite] - The mathematical algorithm for the curve's shape.
-            \item [Interpolation]
-        \end{description}
-        This method requires a monotone dataset, meaning the data follows the same increasing/decreasing trend without oscilation.
-        \begin{figure}[h]
-          \centering
-          \includegraphics[width=0.65\linewidth]{monotonicity.png}
-          \caption{Example of monotone behavior}
-          \label{fig:formulas}
-        \end{figure}
+    %\subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
+    P.C.H.I.P stands for:
+    \begin{description}
+        \item [Piecewise] - Data is divided into intervals with a seperate function between points.
+        \item [Cubic] - Third degree polynomial base: $\text{A}x^3+\text{B}x^2+\text{C}x+\text{D}$.
+        \item [Hermite] - The mathematical algorithm for the curve's shape.
+        \item [Interpolation]
+    \end{description}
+    This method requires a monotone dataset, meaning the data follows the same increasing/decreasing trend without oscilation.
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.65\linewidth]{monotonicity.png}
+        \caption{Example of monotone behavior}
+        \label{fig:formulas}
+    \end{figure}
+    The interpolated curve avoids over/undershooting the data by drawing a line connecting each endpoint and finding the harmonic mean.
+    The Fritsch-Carlson article refers to these secant lines between each sub-interval as "chords" \cite{FritschCarlson1980}.
+    
     \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
     \paragraph{}
     \subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results

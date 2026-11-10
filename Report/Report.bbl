@@ -197,7 +197,6 @@
       \field{title}{Monotone Piecewise Cubic Interpolation}
       \field{volume}{17}
       \field{year}{1980}
-      \true{nocite}
       \field{pages}{238\bibrangedash 246}
       \range{pages}{9}
       \verb{doi}
