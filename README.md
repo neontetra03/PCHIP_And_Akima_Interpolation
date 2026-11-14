@@ -14,7 +14,12 @@ Github Copilot for debugging in VSCode.
 Gemeni for review.
 ChatGPT for review.
 
-# HOW TO RUN THE CODE
-In VSCode:
+# HOW TO RUN PCHIP FINAL CODE
+Open the PCHIP Final Code Jupiter Notebook File:
 - Select MathComp300 kernel
 - Select "Run All"
+- Follow prompts to enter a value to interpolate at
+- View Plot and printed output
+
+# HOW TO RUN AKIMA CODE
+- Brenden TODO
