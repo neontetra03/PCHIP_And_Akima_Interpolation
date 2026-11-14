@@ -112,10 +112,13 @@
     (where slope is $\Delta_i = \frac{y_{i+1} - y_i}{h_i}$, $w_1 = h_{i-1}+2h_i$, $w_2 = 2h_{i-1}+h_i$) \cite{FritschButland1984}
 
     \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
+    \paragraph{Define the interval, define the subinterval, find the slope of the interval using the endpoints.
+    Use the Monotonocity_Set function to ensure the interval is smoothed to zero.
+    Apply the hermite functions and plot.}
+
+    \subsection{Assignment Prompt: Check your implementation on a few examples with known answers, and compare its results with the library version.}
     \paragraph{}
-    \subsection{Assignment Prompt:Check your implementation on a few examples with known answers, and compare its results
-    with the library version.}
-    \paragraph{}
+
     \subsection{(Bonus) Construct an example where one of your methods fails or struggles, and explain
     why.}
     \paragraph{This is where I want to talk about program efficiency}
@@ -123,8 +126,8 @@
 \newpage
 \section{AKIMA}
     \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
-    Akima interpolation is a piecewise cubic interpolation method that estimates the derivative at 
-    each data point using a weighted average of neighboring slopes. By relying on local slope changes, 
+    Akima interpolation is a piecewise cubic interpolation method that estimates the derivative at
+    each data point using a weighted average of neighboring slopes. By relying on local slope changes,
     it produces a smooth curve while reducing unwanted oscillations \cite{akima1970}.
     \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
     \begin{enumerate}
