@@ -114,17 +114,41 @@
     % (where slope is $\Delta_i = \frac{y_{i+1} - y_i}{h_i}$, $w_1 = h_{i-1}+2h_i$, $w_2 = 2h_{i-1}+h_i$) \cite{FritschButland1984}
 
     \subsection*{Pseudocode for PCHIP Interpolation}
-        Define the exact data points.
-        A set of data points are given as:
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.50\textwidth}
+
+        The \verb|Partition| class is the first order of business.
+        It defines \verb|I|, \verb|F| as a pair of arrays, finds all the sub-intervals $[a,b]$, and returns the information as anobject to the main program. \\
+        % The object  stores this information for use throughout the program. \\
+
+        For this project, we chose the original dataset from the Fritsch-Carlson paper. \cite{FritschCarlson1980} \\
+
+        \begin{small}
         \begin{tabular}{c c c c c c c c c c c c}
-        I: & 0 & 2 & 3 & 5 & 6 & 8 & 9 & 11 & 12 & 14 & 15 \\
-        F: & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10
+        I:& [0,&2,&3,&5,&6,&8,&9,&11,&12,&14,&15] \\
+        F:& [0,&1,&2,&3,&4,&5,&6,&7,&8,&9,&10]
         \end{tabular}
+        \end{small}
 
-        Define the subinterval
+        Using the information in ``\verb|exact_data|'', the \verb|PCHIP_Interpolation| class computes the secant slopes on each subinterval.
 
-        Find the slope of the interval using the endpoints.
 
+        \vfill
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.45\textwidth}
+
+            \includegraphics[width=\textwidth]{partition.png}
+            \label{fig:img1}
+
+    \end{minipage}
+\end{figure}
+
+
+
+        Find the slope of each subinterval.
         Use the \verb|Monotonocity_Set|function to ensure the interval is smoothed to zero.
 
         Apply the hermite functions.
