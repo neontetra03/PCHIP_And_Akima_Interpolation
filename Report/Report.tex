@@ -4,16 +4,18 @@
 \usepackage{amssymb} % math symbols
 \usepackage{graphicx} % images
 % \usepackage{booktabs}
-\usepackage{hyperref}  % url links
+
 \usepackage{xcolor} % colors for graphs or visuals
 \usepackage{soul} % highlighting text
 % \usepackage{siunitx}
 \usepackage[style=numeric]{biblatex}
 \addbibresource{../References/refs.bib}
+% \usepackage[numbers]{natbib}
 \usepackage{spverbatim} % wraps text
 \usepackage{parskip}
 \usepackage{float} % anchors images
-\renewenvironment{verbatim}{\spverbatim}{\endspverbatim}
+\usepackage{hyperref}  % url links
+
 % % TABLE TEMPLATE
 % \begin{tabular}{ l c r }
 %   Left Column & Centered Column & Right Column \\
@@ -86,12 +88,12 @@
         \item [Interpolation]
     \end{itemize}
     Fritsch and Carlson established this method of interpolation for a monotone dataset, meaning the data follows the same increasing/decreasing trend without oscilation on the entire interval $I$. \cite{FritschCarlson1980}
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.45\linewidth]{monotonicity.png}
-        \caption{A general example of monotone behavior}
-        \label{fig:formulas}
-    \end{figure}
+    % \begin{figure}[H]
+    %     \centering
+    %     \includegraphics[width=0.45\linewidth]{monotonicity.png}
+    %     \caption{A general example of monotone behavior}
+    %     \label{fig:formulas}
+    % \end{figure}
     An interpolated curve overshooting at any point violates the Monotonocity condition by constructing a slight up or downward jump instead of following the same trend (or shape) as the exact data.
     PCHIP interpolation preserves shape by correcting the slope of each subinterval until the curve is entirely constrained to Monotonicity Region $\mathcal{M}$.
     The slope is determined by drawing a line connecting each endpoint and finding the harmonic mean.
@@ -112,7 +114,12 @@
     % (where slope is $\Delta_i = \frac{y_{i+1} - y_i}{h_i}$, $w_1 = h_{i-1}+2h_i$, $w_2 = 2h_{i-1}+h_i$) \cite{FritschButland1984}
 
     \subsection*{Pseudocode for PCHIP Interpolation}
-        Define the interval
+        Define the exact data points.
+        A set of data points are given as:
+        \begin{tabular}{c c c c c c c c c c c c}
+        I: & 0 & 2 & 3 & 5 & 6 & 8 & 9 & 11 & 12 & 14 & 15 \\
+        F: & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10
+        \end{tabular}
 
         Define the subinterval
 
@@ -179,4 +186,5 @@
 \nocite{*}
 \printbibliography
 \href{../References/interpolation_ideas.pdf}{* File available in Repository References/Interpolation Ideas}
+
 \end{document}
