@@ -19,6 +19,40 @@
 
 \refsection{0}
   \datalist[entry]{nty/global//global/global/global}
+    \entry{akima1970}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=416a0f15decd421235aeeaa0e45ebb2e}{%
+           family={Akima},
+           familyi={A\bibinitperiod},
+           given={Hiroshi},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{fullhash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{fullhashraw}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{bibnamehash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{authorbibnamehash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{authornamehash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{authorfullhash}{416a0f15decd421235aeeaa0e45ebb2e}
+      \strng{authorfullhashraw}{416a0f15decd421235aeeaa0e45ebb2e}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the ACM}
+      \field{number}{4}
+      \field{title}{A New Method of Interpolation and Smooth Curve Fitting Based on Local Procedures}
+      \field{volume}{17}
+      \field{year}{1970}
+      \field{pages}{589\bibrangedash 602}
+      \range{pages}{14}
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/321607.321609
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/321607.321609
+      \endverb
+    \endentry
     \entry{wikipediaAkima}{misc}{}{}
       \name{author}{1}{}{%
         {{hash=c2897d4738d8fd643743ca427344b1f3}{%
@@ -167,6 +201,112 @@
       \range{pages}{9}
       \verb{doi}
       \verb https://doi.org/10.1137/0717021
+      \endverb
+    \endentry
+    \entry{FritschButland1984}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=d6c1f3ccd1bcaac2957dcc0ba58bc6c1}{%
+           family={Fritsch},
+           familyi={F\bibinitperiod},
+           given={Frederick\bibnamedelima N.},
+           giveni={F\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=1a5cb2e4291b35943692d2ae87624dbb}{%
+           family={Butland},
+           familyi={B\bibinitperiod},
+           given={Judy},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{7300e911fd3efa17f82e61e109c16701}
+      \strng{fullhash}{7300e911fd3efa17f82e61e109c16701}
+      \strng{fullhashraw}{7300e911fd3efa17f82e61e109c16701}
+      \strng{bibnamehash}{7300e911fd3efa17f82e61e109c16701}
+      \strng{authorbibnamehash}{7300e911fd3efa17f82e61e109c16701}
+      \strng{authornamehash}{7300e911fd3efa17f82e61e109c16701}
+      \strng{authorfullhash}{7300e911fd3efa17f82e61e109c16701}
+      \strng{authorfullhashraw}{7300e911fd3efa17f82e61e109c16701}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{SIAM Journal on Scientific and Statistical Computing}
+      \field{number}{2}
+      \field{title}{A method for constructing local monotone piecewise cubic interpolants}
+      \field{volume}{5}
+      \field{year}{1984}
+      \true{nocite}
+      \field{pages}{300\bibrangedash 304}
+      \range{pages}{5}
+      \verb{doi}
+      \verb https://doi.org/10.1137/0905021
+      \endverb
+    \endentry
+    \entry{GeierGithub}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=d747d219bd1d7019668b2219cf5f8bb2}{%
+           family={Geier},
+           familyi={G\bibinitperiod},
+           given={Matthias},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {GitHub}%
+      }
+      \strng{namehash}{d747d219bd1d7019668b2219cf5f8bb2}
+      \strng{fullhash}{d747d219bd1d7019668b2219cf5f8bb2}
+      \strng{fullhashraw}{d747d219bd1d7019668b2219cf5f8bb2}
+      \strng{bibnamehash}{d747d219bd1d7019668b2219cf5f8bb2}
+      \strng{authorbibnamehash}{d747d219bd1d7019668b2219cf5f8bb2}
+      \strng{authornamehash}{d747d219bd1d7019668b2219cf5f8bb2}
+      \strng{authorfullhash}{d747d219bd1d7019668b2219cf5f8bb2}
+      \strng{authorfullhashraw}{d747d219bd1d7019668b2219cf5f8bb2}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/AudioSceneDescriptionFormat/splines/blob/0.3.3-26-g03548ed/doc/euclidean/piecewise-monotone.ipynb}}
+      \field{note}{GitHub repository, commit 03548ed}
+      \field{title}{Piecewise Monotone Interpolation}
+      \field{year}{2024}
+      \true{nocite}
+    \endentry
+    \entry{NASAhuynh1991}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=10d8e08b50adfcc300a1767b05bbced1}{%
+           family={Huynh},
+           familyi={H\bibinitperiod},
+           given={Hung\bibnamedelima T.},
+           giveni={H\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \list{institution}{2}{%
+        {National Aeronautics}%
+        {Space Administration, Lewis Research Center}%
+      }
+      \list{location}{1}{%
+        {Cleveland, Ohio}%
+      }
+      \strng{namehash}{10d8e08b50adfcc300a1767b05bbced1}
+      \strng{fullhash}{10d8e08b50adfcc300a1767b05bbced1}
+      \strng{fullhashraw}{10d8e08b50adfcc300a1767b05bbced1}
+      \strng{bibnamehash}{10d8e08b50adfcc300a1767b05bbced1}
+      \strng{authorbibnamehash}{10d8e08b50adfcc300a1767b05bbced1}
+      \strng{authornamehash}{10d8e08b50adfcc300a1767b05bbced1}
+      \strng{authorfullhash}{10d8e08b50adfcc300a1767b05bbced1}
+      \strng{authorfullhashraw}{10d8e08b50adfcc300a1767b05bbced1}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{3}
+      \field{number}{NASA-TM-103789}
+      \field{title}{Accurate Monotone Cubic Interpolation}
+      \field{type}{techreport}
+      \field{year}{1991}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://ntrs.nasa.gov/api/citations/19910011517/downloads/19910011517.pdf
+      \endverb
+      \verb{url}
+      \verb https://ntrs.nasa.gov/api/citations/19910011517/downloads/19910011517.pdf
       \endverb
     \endentry
     \entry{Sayyad2026Interpolation}{misc}{}{}
