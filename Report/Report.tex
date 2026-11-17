@@ -96,7 +96,13 @@
     % \end{figure}
     An interpolated curve overshooting at any point violates the Monotonocity condition by constructing a slight up or downward jump instead of following the same trend (or shape) as the exact data.
     PCHIP interpolation preserves shape by correcting the slope of each subinterval until the curve is entirely constrained to Monotonicity Region $\mathcal{M}$.
-    The slope is determined by drawing a line connecting each endpoint and finding the harmonic mean.
+    The slope is determined by drawing a line connecting each endpoint.
+    The mean slope is determined by averaging two secants and expressed as a tangent line to the exact data point between them.
+    Using the width of the interval (change in $x$), the tangent slope is weighted towards the slope of the "larger" segment.
+    Even so, if the proceeding secant was much steeper (or vice versa) than the succeeding interval, the tangent slope will be inaccurate.
+    Since the polynomial interpolation curve will follow the tangent vector at each exact data point, any sudden hikes in slope cause artificial "wiggles" instead of the expected smooth shape of exact data.
+    There are multiple methods for negating this effect, including the weighted harmonic formula used for AKIMA interpolation.
+    Fritsch and Carlson used the Monotonicty Circle to establish monotonic bounds in their landmark 1988 paper before Fritsch and Butland published a simpler, more elegant formula in %TODO. find year
     % The Fritsch-Carlson article refers to these secant lines for each sub-interval as "chords" \cite{FritschCarlson1980}.
 
     % Mathematicians VanLeer and Butland presented a formula for limiting the harmonic mean, then Fritsch and Butland proposed an improved version:
@@ -115,45 +121,35 @@
 
     \subsection*{Pseudocode for PCHIP Interpolation}
 
-\begin{figure}[htbp]
-    \centering
-    \begin{minipage}[c]{0.50\textwidth}
-
-        The \verb|Partition| class is the first order of business.
-        It defines \verb|I|, \verb|F| as a pair of arrays, finds all the sub-intervals $[a,b]$, and returns the information as anobject to the main program. \\
-        % The object  stores this information for use throughout the program. \\
-
-        For this project, we chose the original dataset from the Fritsch-Carlson paper. \cite{FritschCarlson1980} \\
-
-        \begin{small}
-        \begin{tabular}{c c c c c c c c c c c c}
-        I:& [0,&2,&3,&5,&6,&8,&9,&11,&12,&14,&15] \\
-        F:& [0,&1,&2,&3,&4,&5,&6,&7,&8,&9,&10]
-        \end{tabular}
-        \end{small}
-
-        Using the information in ``\verb|exact_data|'', the \verb|PCHIP_Interpolation| class computes the secant slopes on each subinterval.
+    For this project, we chose the original dataset from the Fritsch-Carlson paper. \cite{FritschCarlson1980}
 
 
-        \vfill
-    \end{minipage}
-    \hfill
-    \begin{minipage}[c]{0.45\textwidth}
+    \begin{centering}
+    \begin{tabular}{c c c c c c c c c c c c c c c}
+    I&:&[&0,&2,&3,&5,&6,&8,&9,&11,&12,&14,&15&] \\
+    F&:&[&0,&1,&2,&3,&4,&5,&6,&7,&8,&9,&10&]
+    \end{tabular}
+    \end{centering}
 
-            \includegraphics[width=\textwidth]{partition.png}
-            \label{fig:img1}
+    Our PCHIP Interpolation Object Oriented Program is organized by classes, their corresponding functions, and their results stored as arrays in the class object.
 
-    \end{minipage}
-\end{figure}
+    \paragraph{Partition} This class defines given data \verb|I|, \verb|F| as a pair of arrays and finds all the sub-intervals.
 
+    \paragraph{PCHIP\_Interpolation} Using the information in the ``\verb|exact_data|'' object, this class uses two functions to normalize the piecewise slope at each point.
+    The \verb|initialize_derivatives| function first computes the secant slopes, storing the values in the array \verb|delta|.
+    The array \verb|d| represents a tangent vector for each interior data point derived by a weighted average of the secant slope before/after the point.
+    Then, the \verb|monotonocity_set| function clamps the slope of each tangent vector to fit radius 3.
+    For flat intervals where $d=0.0$ or smooth intervals where \verb|d|$/$\verb|delta|$~<0$, the function clamps the tangent slope to \verb|d| $=0.0$.
+    Otherwise, the tangent slope of each interior endpoint is compared to the slope of the sub-interval.
+    The variable \verb|alpha| represents a ratio of the righthand tangent over the secant slope, and \verb|beta| represents the left.
+    The magnitude of the resultant vector for these two values should be less than 9 to fit in the Monotonocity set.
+    For sub-intervals where the interpolaion would violate the monotoncity condition, the left and right tangent slopes are scaled down by a factor of 3.
+    The corrected tangent slopes replace the original, extreme slope for those endpoints in the array \verb|d|.
 
+    \paragraph{Hermite\_Function} Using the corrected piecewise slopes stored in the object \verb|interp|, this class generates a dense set of interpolated points using hermite basis functions as described by Fritsch-Carlson \cite{FritschCarlson1980}.
+    Also, the function \verb|evaluate_spline_at_point| can return the interpolated value of any given point. As an additional capability for verificaiton purposes in this report, a temporary \verb|interpolate_at| function uses the \verb|Hermite_function| class to return the interpolant outside the main program.
 
-        Find the slope of each subinterval.
-        Use the \verb|Monotonocity_Set|function to ensure the interval is smoothed to zero.
-
-        Apply the hermite functions.
-
-        Plot.
+    \paragraph{Plot} This class receives the values stored in the \verb|exact_data| and \verb|hermite| functions to plot the exact data, the interpolation curve, and the given interpolant.
 
     \subsection*{\hl{TODO Assignment Prompt: Check your implementation on a few examples with known answers, and compare its results with the library version.}}
     \paragraph{ }
