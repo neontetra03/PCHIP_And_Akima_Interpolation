@@ -81,28 +81,47 @@
 
 \section{PIECEWISE CUBIC HERMITE INTERPOLATING POLYNOMIAL (PCHIP)}
     %\subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
-    \begin{itemize}
-        \item [Piecewise] - Data is divided into sub-intervals $I_i$ with a seperate function between points.
-        \item [Cubic] - Third degree polynomial base: $\text{A}x^3+\text{B}x^2+\text{C}x+\text{D}$.
-        \item [Hermite] - The mathematical algorithm for the curve's shape. $p(x)$
-        \item [Interpolation]
-    \end{itemize}
-    Fritsch and Carlson established this method of interpolation for a monotone dataset, meaning the data follows the same increasing/decreasing trend without oscilation on the entire interval $I$. \cite{FritschCarlson1980}
-    % \begin{figure}[H]
-    %     \centering
-    %     \includegraphics[width=0.45\linewidth]{monotonicity.png}
-    %     \caption{A general example of monotone behavior}
-    %     \label{fig:formulas}
-    % \end{figure}
-    An interpolated curve overshooting at any point violates the Monotonocity condition by constructing a slight up or downward jump instead of following the same trend (or shape) as the exact data.
-    PCHIP interpolation preserves shape by correcting the slope of each subinterval until the curve is entirely constrained to Monotonicity Region $\mathcal{M}$.
-    The slope is determined by drawing a line connecting each endpoint.
-    The mean slope is determined by averaging two secants and expressed as a tangent line to the exact data point between them.
-    Using the width of the interval (change in $x$), the tangent slope is weighted towards the slope of the "larger" segment.
-    Even so, if the proceeding secant was much steeper (or vice versa) than the succeeding interval, the tangent slope will be inaccurate.
-    Since the polynomial interpolation curve will follow the tangent vector at each exact data point, any sudden hikes in slope cause artificial "wiggles" instead of the expected smooth shape of exact data.
-    There are multiple methods for negating this effect, including the weighted harmonic formula used for AKIMA interpolation.
-    Fritsch and Carlson used the Monotonicty Circle to establish monotonic bounds in their landmark 1988 paper before Fritsch and Butland published a simpler, more elegant formula in %TODO. find year
+    % \begin{itemize}
+    %     \item [Piecewise] - Data is divided into sub-intervals $I_i$ with a seperate function between points.
+    %     \item [Cubic] - Third degree polynomial base: $\text{A}x^3+\text{B}x^2+\text{C}x+\text{D}$.
+    %     \item [Hermite] - The mathematical algorithm for the curve's shape. $p(x)$
+    %     \item [Interpolation]
+    % \end{itemize}
+
+    Piecewise Cubic Hermit Interpolation(PCHIP) partitions a given dataset $I =[x_0, x_n]$ into $n$ amount of subintervals $I_i = [x_i, x_{i+1}]$ and constructs a unique cubic polynomial $p_i(x)$ curve on each subinterval.
+    \begin{equation}
+    p_i(x) = f_i(x)~H_1 + h~d_i~H_2 + f_{i+1}~H_3 + h~d_{i+1}~H_4
+    \label{eq:px}
+    \end{equation}
+    Where $i$ denote the lower endpoint of a sub-interval, $f_i$ is the exact data value, $d_i$ is the tangent slope at the node (or, point).
+    The Hermite basis functions are defined as:
+
+    \begin{align}
+        H_1 = 2t^3 - 3t^2 + 1 &&
+        H_2 = t^3 - 2t^2 + t &&
+        H_3 = -2t^3 + 3t^2 &&
+        H_4 = t^3 - t^2 \label{eq:ht}
+    \end{align}
+
+    Where $t = \frac{x-x_i}{h}$ is the normalized parameter of distance between endpoints
+
+
+    Fritsch and Carlson established this method of interpolation for a monotone dataset, meaning the data follows a consisten increasing/decreasing trend without oscilation on the entire interval $I$. \cite{FritschCarlson1980}.
+    An interpolated curve overshooting at any point violates the Monotonocity condition by constructing a slight up or downward jump instead of following the exact data shape.
+    PCHIP preserves shape by correcting the nodal derivative $d_i$ until the curve $p(x)$ is entirely constrained to Monotonicity Region $\mathcal{M}$.
+
+
+    To enforce monotonicity, the algorithm proceeds through through the dataset piecewise.
+    The three main stages are calculating the secant slope of a subinterval, averaging the slopes into a tangent vector at each interior endpoint and constraining all nodal derivatives to prevent ocsillation.
+    It calculates linear secant slope $\Delta_i = \frac{f_{i+1} - f_i}{h_i}$ by connecting a pair of endpoints as a sub-interval.
+    For each interior endpoint, the initial tangent slope $d_i$ is based on the adjoining secant slopes.
+    The algprithm uses a general weighted average formula to bias $d_i$ towards the wider segment.
+    Even so, if a preceding secant was much steeper than the succeeding secant (or vice versa), the tangent slope will not trend accurately to the exact data.
+
+
+    Since the polynomial interpolation curve will follow the tangent vector at each exact data point, any sudden hikes in slope causes artificial "wiggles" instead of the expected smooth shape of exact data.
+    There are multiple methods for negating this effect, including the weighted harmonic mean limiter used for AKIMA interpolation.
+    Fritsch and Carlson used the Monotonocity Circle of radius $3$ to establish the bounds in their landmark 1980 paper before Fritsch and Butland published a simpler, more elegant formula in 1984 \cite{FritschButland1984}.
     % The Fritsch-Carlson article refers to these secant lines for each sub-interval as "chords" \cite{FritschCarlson1980}.
 
     % Mathematicians VanLeer and Butland presented a formula for limiting the harmonic mean, then Fritsch and Butland proposed an improved version:

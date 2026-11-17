@@ -233,7 +233,6 @@
       \field{title}{A method for constructing local monotone piecewise cubic interpolants}
       \field{volume}{5}
       \field{year}{1984}
-      \true{nocite}
       \field{pages}{300\bibrangedash 304}
       \range{pages}{5}
       \verb{doi}
