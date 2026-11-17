@@ -79,7 +79,7 @@
     \end{quote}
     \paragraph{\hl{TODO Sentence about why we are coding this etc}}
 
-\section*{What is PCHIP Interpolation?}
+\section{PIECEWISE CUBIC HERMITE INTERPOLATING POLYNOMIAL (PCHIP)}
     %\subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
     \begin{itemize}
         \item [Piecewise] - Data is divided into sub-intervals $I_i$ with a seperate function between points.
@@ -121,35 +121,34 @@
 
     \subsection*{Pseudocode for PCHIP Interpolation}
 
-    For this project, we chose the original dataset from the Fritsch-Carlson paper. \cite{FritschCarlson1980}
-
+    Our PCHIP Interpolation Object Oriented Program is organized by classes, their corresponding functions, and their results stored as arrays in the class object.
+    For this project, we evaluated the benchmark monotone dataset from the Fritsch-Carlson paper. \cite{FritschCarlson1980}
 
     \begin{centering}
-    \begin{tabular}{c c c c c c c c c c c c c c c}
-    I&:&[&0,&2,&3,&5,&6,&8,&9,&11,&12,&14,&15&] \\
-    F&:&[&0,&1,&2,&3,&4,&5,&6,&7,&8,&9,&10&]
+    \begin{tabular}{c c c c c c c c c c c c c c c c}
+    Intependent&I&:&[&0,&2,&3,&5,&6,&8,&9,&11,&12,&14,&15&]\\
+    Dependent&F&:&[&0,&1,&2,&3,&4,&5,&6,&7,&8,&9,&10&]
     \end{tabular}
     \end{centering}
 
-    Our PCHIP Interpolation Object Oriented Program is organized by classes, their corresponding functions, and their results stored as arrays in the class object.
-
-    \paragraph{Partition} This class defines given data \verb|I|, \verb|F| as a pair of arrays and finds all the sub-intervals.
-
-    \paragraph{PCHIP\_Interpolation} Using the information in the ``\verb|exact_data|'' object, this class uses two functions to normalize the piecewise slope at each point.
-    The \verb|initialize_derivatives| function first computes the secant slopes, storing the values in the array \verb|delta|.
-    The array \verb|d| represents a tangent vector for each interior data point derived by a weighted average of the secant slope before/after the point.
-    Then, the \verb|monotonocity_set| function clamps the slope of each tangent vector to fit radius 3.
-    For flat intervals where $d=0.0$ or smooth intervals where \verb|d|$/$\verb|delta|$~<0$, the function clamps the tangent slope to \verb|d| $=0.0$.
+    \paragraph{Partition:} This class defines given data \verb|I|, \verb|F| as a pair of arrays and finds all the sub-intervals.
+    \paragraph{PCHIP\_Interpolation:} Using the information in the object \verb|exact_data|, this class uses two functions to normalize the piecewise slope at each point.
+    \begin{itemize}
+        \item The \verb|initialize_derivatives| function first computes the secant slopes, storing the values in the array \verb|delta|.
+        The array \verb|d| represents a nodal derivative for each interior endpoint.
+        \item The \verb|monotonocity_set| function clamps the slope of each tangent vector to fit radius 3. For flat intervals where $d=0.0$ or smooth intervals where \verb|d|$/$\verb|delta|$~<0$, the function clamps the tangent slope to \verb|d| $=0.0$.
     Otherwise, the tangent slope of each interior endpoint is compared to the slope of the sub-interval.
     The variable \verb|alpha| represents a ratio of the righthand tangent over the secant slope, and \verb|beta| represents the left.
     The magnitude of the resultant vector for these two values should be less than 9 to fit in the Monotonocity set.
     For sub-intervals where the interpolaion would violate the monotoncity condition, the left and right tangent slopes are scaled down by a factor of 3.
-    The corrected tangent slopes replace the original, extreme slope for those endpoints in the array \verb|d|.
-
-    \paragraph{Hermite\_Function} Using the corrected piecewise slopes stored in the object \verb|interp|, this class generates a dense set of interpolated points using hermite basis functions as described by Fritsch-Carlson \cite{FritschCarlson1980}.
-    Also, the function \verb|evaluate_spline_at_point| can return the interpolated value of any given point. As an additional capability for verificaiton purposes in this report, a temporary \verb|interpolate_at| function uses the \verb|Hermite_function| class to return the interpolant outside the main program.
-
-    \paragraph{Plot} This class receives the values stored in the \verb|exact_data| and \verb|hermite| functions to plot the exact data, the interpolation curve, and the given interpolant.
+        % The corrected tangent slopes replace extreme initial slopes in the array \verb|d|.
+    \end{itemize}
+    \paragraph{Hermite\_Function:} Using the corrected nodal derivatives stored in the object \verb|interp|, this class generates a dense set of interpolated points using hermite basis functions \eqref{eq:ht}.
+    \begin{itemize}
+    \item The function \verb|evaluate_spline_at_point| can return the interpolated value of any given point to the user terminal.
+    \item A temporary \verb|interpolate_at| function returns the interpolant outside the main program loop using the \verb|Hermite_function| class. This is additional capability is necessary for verification purposes in this report.
+    \end{itemize}
+    \paragraph{Plot:} This class receives the values stored in the \verb|exact_data| and \verb|hermite| functions to plot the exact data, the interpolation curve, and the given interpolant point.
 
     \subsection*{\hl{TODO Assignment Prompt: Check your implementation on a few examples with known answers, and compare its results with the library version.}}
     \paragraph{ }
