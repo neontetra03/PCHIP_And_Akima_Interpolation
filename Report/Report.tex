@@ -150,8 +150,19 @@
     \end{itemize}
     \paragraph{Plot:} This class receives the values stored in the \verb|exact_data| and \verb|hermite| functions to plot the exact data, the interpolation curve, and the given interpolant point.
 
-    \subsection*{\hl{TODO Assignment Prompt: Check your implementation on a few examples with known answers, and compare its results with the library version.}}
-    \paragraph{ }
+\subsection*{COMPARISON OF INTERPOLATION WITH SCIPY LIBRARY FUNCTION}
+    To verify the accuracy of our PCHIP implementation, we compared its results with the SciPy library's PCHIP interpolator.
+    We used the same benchmark dataset and evaluated both implementations at several points within the interpolation range.
+    On a flat interval $x=2.5$ in Test Case 1, both our implementation and the library returned the same interpolated value of $10.0$ because the nodal derivatives $d_i$ are forced to $0.0$.
+    On the steep ($x=10$) interval in Test Case 2, our implementation differed to the library version by a $~5.35\%$ difference due to the tangent slope calculations.
+    A similar discrepancy in Case 3 further illustrates the the PCHIP method's proclivity to "wiggle" on steep intervals.
+    Section \ref{sec:AKIMA} will discuss how the AKIMA interpolation method uses a weighted harmonic mean limiter to refine peicewise interpolation results.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{pchip_verification.png}
+        \caption{Examples of how using the Monotonicy Circle vs. Weighted Harmonic Mean Limiter varies the interpolated curve.}
+        \label{fig:PCHIP_Interpolation}
+    \end{figure}
 
     \subsection*{\hl{TODO (Bonus) Construct an example where one of your methods fails or struggles, and explain
     why.}}
