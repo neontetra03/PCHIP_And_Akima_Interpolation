@@ -156,10 +156,10 @@
         \item The \verb|initialize_derivatives| function first computes the secant slopes, storing the values in the array \verb|delta|.
         The array \verb|d| represents a nodal derivative for each interior endpoint.
         \item The \verb|monotonocity_set| function clamps the slope of each tangent vector to fit radius 3. For flat intervals where $d=0.0$ or smooth intervals where \verb|d|$/$\verb|delta|$~<0$, the function clamps the tangent slope to \verb|d| $=0.0$.
-    Otherwise, the tangent slope of each interior endpoint is compared to the slope of the sub-interval.
-    The variable \verb|alpha| represents a ratio of the righthand tangent over the secant slope, and \verb|beta| represents the left.
-    The magnitude of the resultant vector for these two values should be less than 9 to fit in the Monotonocity set.
-    For sub-intervals where the interpolaion would violate the monotoncity condition, the left and right tangent slopes are scaled down by a factor of 3.
+        Otherwise, the tangent slope of each interior endpoint is compared to the slope of the sub-interval.
+        The variable \verb|alpha| represents a ratio of the righthand tangent over the secant slope, and \verb|beta| represents the left.
+        The magnitude of the resultant vector for these two values should be less than 9 to fit in the Monotonocity set.
+        For sub-intervals where the interpolaion would violate the monotoncity condition, the left and right tangent slopes are scaled down by a factor of 3.
         % The corrected tangent slopes replace extreme initial slopes in the array \verb|d|.
     \end{itemize}
     \paragraph{Hermite\_Function:} Using the corrected nodal derivatives stored in the object \verb|interp|, this class generates a dense set of interpolated points using hermite basis functions \eqref{eq:ht}.
@@ -188,13 +188,13 @@
     \paragraph{This is where I want to talk about program efficiency}
     \begin{figure}[H]
         \centering
-\section*{AKIMA} \label{sec:AKIMA}
+        \includegraphics[width=0.65\linewidth]{bonus.png}
         \caption{Interpolation use-case in processing raw data from Hanford Site Leak Detection Monitoring}
         \label{fig:hgi}
     \end{figure}
 
 \newpage
-\section*{AKIMA}
+\section*{AKIMA} \label{sec:AKIMA}
     % \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
     Akima interpolation is a piecewise cubic interpolation method that estimates the derivative at
     each data point using a weighted average of neighboring slopes. By relying on local slope changes,
