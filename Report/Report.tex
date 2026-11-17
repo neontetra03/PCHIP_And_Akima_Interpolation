@@ -174,8 +174,8 @@
     We used the same benchmark dataset and evaluated both implementations at several points within the interpolation range.
     On a flat interval $x=2.5$ in Test Case 1, both our implementation and the library returned the same interpolated value of $10.0$ because the nodal derivatives $d_i$ are forced to $0.0$.
     On the steep ($x=10$) interval in Test Case 2, our implementation differed to the library version by a $~5.35\%$ difference due to the tangent slope calculations.
-    A similar discrepancy in Case 3 further illustrates the the PCHIP method's proclivity to "wiggle" on steep intervals.
-    Section \ref{sec:AKIMA} will discuss how the AKIMA interpolation method uses a weighted harmonic mean limiter to refine peicewise interpolation results.
+    A similar discrepancy in Case 3 further illustrates the the PCHIP method's proclivity to ``wiggle'' on steep intervals.
+    Section \ref{sec:AKIMA} will \hl{discuss how the AKIMA interpolation method uses a weighted harmonic mean limiter} to refine peicewise interpolation results.
     \begin{figure}[H]
         \centering
         \includegraphics[width=\linewidth]{pchip_verification.png}
