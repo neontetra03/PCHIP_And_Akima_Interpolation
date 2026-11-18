@@ -190,14 +190,15 @@
         \caption{Interpolation use-case in processing raw data from Hanford Site Leak Detection Monitoring \cite{hgi2011}.}
         \label{fig:hgi}
     \end{figure}
-    The Hanford Site Leak Detection Monitoring Project in Eastern Washington State uses underground electrode arrays to detect leaks in underground nuclear waste tanks.\cite{hgi2011}
+    The Hanford Site Leak Detection Monitoring (LDM) Project in Eastern Washington State uses underground electrode arrays to detect leaks in underground nuclear waste tanks.\cite{hgi2011}
     The raw data must be processed to remove noise from constant soil resistivity, causing gaps in the exact data.
-    PCHIP is the wrong choice for interpolating the data in figure \ref{fig:hgi} because the monotonicty condition would smooth out the highly sensitive ocsillations in voltage that indicate a leak.
+    PCHIP is the wrong choice for interpolating the data in figure \ref{fig:hgi} because the monotonicty condition would smooth out the highly sensitive local oscillations.
     The resulting interpolated would eventually follow a general trend to indicate a leak, but nuclear waste is a time sensitive matter.
-    Another source of noise is sporadic spikes from lightning (a common occurance due to unique geogaraphy of the site).
-    The PCHIP method uses a two-point mean, so the sudden steep slope would translate into the interpolation and trigger a false positive alarm.
-    Although the actual numerical processing methods are a national and corporate secret, it's most likely a combination of AKIMA interpolation and Savitsky-Golay filters.
-    A five-point harmonic mean would allow the scientists and engineers to present a report free of noise and known spikes in the data without losing the local and global shape \cite{mediumsavitzkygolay}.
+
+    Another common source of noise is sporadic spikes from lightning due to unique geogaraphy around the site.
+    The PCHIP method uses a two-point mean, so a sudden steep hike would translate into the interpolation and trigger a false positive alarm.
+    A combination of interpolation methods with a five-point harmonic mean, such as AKIMA interpolation and Savitsky-Golay filters, would be the best approach in this use-case \cite{mediumsavitzkygolay}.
+    Although the exact methodology is not public knowledge, the scientists and engineers monitoring the nuclear waste can deliver real time reports with greater accuracy and frequency thanks to mathematical interpolation algorithms.
     \begin{figure}[H]
         \centering
         \includegraphics[width=\linewidth]{hgi_processed.png}
