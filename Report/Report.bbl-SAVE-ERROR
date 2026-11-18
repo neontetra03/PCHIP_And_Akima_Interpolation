@@ -53,6 +53,63 @@
       \verb https://doi.org/10.1145/321607.321609
       \endverb
     \endentry
+    \entry{hgi2011}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=63c599605b47bb61703f98c0e2c4424a}{%
+           family={Calendine},
+           familyi={C\bibinitperiod},
+           given={Shawn},
+           giveni={S\bibinitperiod}}}%
+        {{hash=7727e5f51d27d9dfae096e7c02528dbb}{%
+           family={Rucker},
+           familyi={R\bibinitperiod},
+           given={Dale\bibnamedelima F.},
+           giveni={D\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=13ddc23abd928584c38e60fa0a96c613}{%
+           family={Fink},
+           familyi={F\bibinitperiod},
+           given={James\bibnamedelima B.},
+           giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=987cb2edd1cf5b812cebce7ddc183c0b}{%
+           family={Levitt},
+           familyi={L\bibinitperiod},
+           given={Marc\bibnamedelima T.},
+           giveni={M\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=0f20a98d80b8d7a3ce80249b2f2aa3b7}{%
+           family={Schofield},
+           familyi={S\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Richland, Washington, USA}%
+      }
+      \list{publisher}{2}{%
+        {Environmental}%
+        {Engineering Geophysical Society (EEGS)}%
+      }
+      \strng{namehash}{3ed800591a1fad39602d80d287943b71}
+      \strng{fullhash}{0f7a81fd174ddad5699593ae2e15f6c7}
+      \strng{fullhashraw}{0f7a81fd174ddad5699593ae2e15f6c7}
+      \strng{bibnamehash}{3ed800591a1fad39602d80d287943b71}
+      \strng{authorbibnamehash}{3ed800591a1fad39602d80d287943b71}
+      \strng{authornamehash}{3ed800591a1fad39602d80d287943b71}
+      \strng{authorfullhash}{0f7a81fd174ddad5699593ae2e15f6c7}
+      \strng{authorfullhashraw}{0f7a81fd174ddad5699593ae2e15f6c7}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Symposium on the Application of Geophysics to Engineering and Environmental Problems (SAGEEP 2011)}
+      \field{title}{Automated Leak Detection of Buried Tanks Using Geophysical Methods at the Hanford Nuclear Site}
+      \field{year}{2011}
+      \verb{urlraw}
+      \verb https://www.hgiworld.com/wp-content/uploads/Automated-Leak-Detection-of-Buried-Tanks-At-Hanford.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.hgiworld.com/wp-content/uploads/Automated-Leak-Detection-of-Buried-Tanks-At-Hanford.pdf
+      \endverb
+    \endentry
     \entry{wikipediaAkima}{misc}{}{}
       \name{author}{1}{}{%
         {{hash=c2897d4738d8fd643743ca427344b1f3}{%
