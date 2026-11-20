@@ -5,7 +5,7 @@ Authors: Brenden Clapp and Toma Ara
 
 This joint project will have three parts, the code, the report and a poster/presentation.
 
-We will explain and demonstrate mathematical interpolation techniques in Python with a focus on PCHIP and Akima method efficiency.
+The report will explain and demonstrate mathematical interpolation techniques in Python with a focus on PCHIP and Akima method efficiency in engineering use-case.
 
 # AI USE DISCLOSURE
 
@@ -15,10 +15,11 @@ Gemeni for review.
 ChatGPT for review.
 
 # HOW TO RUN PCHIP FINAL CODE
-Open the PCHIP Final Code Jupiter Notebook File:
+In the Final Code Folder:
+- Open PCHIP.ipynb
 - Select MathComp300 kernel
 - Select "Run All"
-- Follow prompts to enter a value to interpolate at
+- Follow user input plot
 - View Plot and printed output
 
 # HOW TO RUN AKIMA CODE
