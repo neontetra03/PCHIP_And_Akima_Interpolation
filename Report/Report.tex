@@ -230,7 +230,7 @@
     slope produces a larger weight, allowing the method to adjust the tangent derivative based on the behavior of nearby data points. 
     When both weights are zero, a separate averaging rule is used to avoid division by zero.
 
-    
+
     Once the tangent derivatives have been calculated, a cubic polynomial is constructed for each subinterval.
 
     \[
@@ -239,24 +239,76 @@
 
     Where \(a_i,b_i,c_i,\) and \(d_i^*\) are the polynomial coefficients calculated using the known data points and estimated tangent 
     derivatives. The resulting piecewise polynomial passes through the original data points while maintaining a continuous first 
-    derivative across the intervals. [1]
+    derivative across the intervals. [1]\\
     % \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
     \subsection*{Pseudocode for Akima Interpolation}
-    \begin{enumerate}
-        \item Initialize the data points $(x,y)$ and the necessary storage arrays.
-        \item Calculate the linear slopes between each pair of consecutive data points.
-        \item Estimate the tangent slopes at each data point using weighted averages of neighboring linear slopes.
-        \item Use the linear and tangent slopes to calculate the coefficients of the cubic interpolation polynomial for each interval.
-        \item Generate a set of evaluation points within each interval of the original data.
-        \item Evaluate the corresponding cubic interpolation polynomial at each generated point.
-        \item Plot the original data points and the resulting Akima interpolation curve.
-    \end{enumerate}
-    \subsection*{Assignment Prompt: Check your implementation on a few examples with known answers, and compare its results
-    with the library version.}
-    \paragraph{\hl{TODO: write class code and check it}}
+    
+        Our Akima Interpolation Program is organized into loops and arrays
+        that calculate the necessary slopes, generate the polynomial
+        coefficients, and evaluate the interpolated function. For this
+        project, we used a nonmonotone dataset containing 10 known data points.
+
+        \noindent
+        \textbf{Initialize Arrays:} Define the given data points
+        $x,y$ as a pair of arrays and initialize the storage arrays
+        for the linear slopes, tangent derivatives, and polynomial coefficients.
+
+        \noindent
+        \textbf{Akima Interpolation:} Using the given data points,
+        the program uses three main loops to construct the piecewise
+        cubic interpolation polynomials.
+
+        \begin{itemize}
+            \item The first loop calculates the linear secant slopes
+            between each pair of consecutive data points, storing
+            the values in the array $m$.
+
+            \item The second loop estimates the tangent derivatives
+            at each data point, storing the values in the array $s$.
+            For interior points, a weighted average of neighboring
+            secant slopes is used. Separate conditions estimate
+            the derivatives near the endpoints of the dataset.
+
+            \item The third loop uses the linear slopes and tangent
+            derivatives to calculate the polynomial coefficients
+            $a,b,c,d$ for each subinterval.
+        \end{itemize}
+
+        \noindent
+        \textbf{Polynomial Evaluation:} Using the calculated
+        coefficients, the program generates 10 equally spaced points
+        within each subinterval and evaluates the corresponding
+        cubic polynomial.
+
+        \noindent
+        \textbf{Plot:} The program plots each piecewise cubic
+        polynomial along with the original data points to display
+        the resulting Akima interpolation curve.
+
+
+
+    \subsection*{COMPARISON OF INTERPOLATION WITH SCIPY LIBRARY FUNCTION}
+    To verify the accuracy of our Akima implementation, we compared its results with the SciPy library's Akima interpolator. 
+    Three test functions were used: a sinusoidal function, an exponential decay function, and the Runge function. Each function 
+    was evaluated at 300 points and compared with both the library implementation and the exact analytical solution.
+
+    The sinusoidal function was used to examine how the interpolation handles oscillating data, while the exponential decay function 
+    tested its behavior on a continuously decreasing curve. The Runge function was used to examine the interpolation near sudden
+    changes in slope. By comparing the resulting curves, we can determine how closely our implementation follows the library version and how accurately both methods approximate the original functions.
+    
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=\textwidth]{akima_verification.png}
+        \caption{Comparison of the Akima interpolation implementation and
+        SciPy's Akima interpolator for three test cases.}
+        \label{fig:akima_comparison}
+    \end{figure}
 
 \section*{AI Use Disclosure}
-    \paragraph{\hl{TODO Brenden}}
+    \paragraph{AI, more specifically Gemini and ChatGPT, were used purely as research tools to help understand the 
+    mathematical concepts behind the interpolation methods discussed in this report, locate sources, and understand syntax. AI was not 
+    made aware of any logistics regarding the Project, nor were any documents directly fed to it. The code is entirely the
+    work of their respective authors.}
 
 \section*{Author Contributions}
 \begin{minipage}{0.45\textwidth}
