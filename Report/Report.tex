@@ -68,7 +68,9 @@
     % implement it yourself in Python, and compare your implementation with the version available
     % in a package such as NumPy or SciPy.
     % \end{quote}
-        \hl{TODO Sentence about why we are coding this etc}
+        The goal of this project is to implement PCHIP and Akima interpolation methods in Python 
+        and compare their results with existing library functions. By testing both methods on different datasets, we 
+        can examine their accuracy, efficiency, and behavior between known points.
 
 \section{PIECEWISE CUBIC HERMITE INTERPOLATING POLYNOMIAL (PCHIP)}
     %\subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
@@ -191,11 +193,53 @@
         \caption{Positive verification of interpolation methods (using monotone exact data) from a field test. \cite{hgi2011}.}
         \label{fig:hgi_2}
     \end{figure}
-\section*{AKIMA \hl{Full name}} \label{sec:AKIMA}
+
+\newpage
+\section{Akima Piecewise Cubic Interpolation} \label{sec:AKIMA}
     % \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
-    Akima interpolation is a piecewise cubic interpolation method that estimates the derivative at
-    each data point using a weighted average of neighboring slopes. By relying on local slope changes,
-    it produces a smooth curve while reducing unwanted oscillations \cite{akima1970}.
+    Akima interpolation is a piecewise cubic interpolation method developed by Hiroshi Akima in 1970. Similar to PCHIP, the 
+    method divides a given dataset into subintervals and constructs a cubic polynomial on each interval. However, instead of 
+    constraining the tangent slopes to preserve monotonicity, Akima interpolation estimates the derivative at each data point 
+    using a weighted average of neighboring slopes. This allows the interpolated curve to remain smooth while reducing unwanted 
+    oscillations caused by sudden changes in the data. [1]
+
+    The first step is to calculate the linear secant slope between each pair of consecutive data points.
+
+    \[
+    m_i=\frac{f_{i+1}-f_i}{x_{i+1}-x_i}
+    \]
+
+    Where \(m_i\) represents the slope of the subinterval between \(x_i\) and \(x_{i+1}\). The method then uses the slopes of
+    neighboring intervals to estimate the tangent derivative \(d_i\) at each data point.
+
+    \[
+    d_i=\frac{w_1m_{i-1}+w_2m_i}{w_1+w_2}
+    \]
+
+    Where the weights are defined as:
+
+    \[
+    w_1=|m_{i+1}-m_i|
+    \]
+
+    \[
+    w_2=|m_{i-1}-m_{i-2}|
+    \]
+
+    These weights determine how much each neighboring slope contributes to the estimated derivative. A larger change in 
+    slope produces a larger weight, allowing the method to adjust the tangent derivative based on the behavior of nearby data points. 
+    When both weights are zero, a separate averaging rule is used to avoid division by zero.
+
+    
+    Once the tangent derivatives have been calculated, a cubic polynomial is constructed for each subinterval.
+
+    \[
+    p_i(x)=a_i+b_i(x-x_i)+c_i(x-x_i)^2+d_i^*(x-x_i)^3
+    \]
+
+    Where \(a_i,b_i,c_i,\) and \(d_i^*\) are the polynomial coefficients calculated using the known data points and estimated tangent 
+    derivatives. The resulting piecewise polynomial passes through the original data points while maintaining a continuous first 
+    derivative across the intervals. [1]
     % \subsection{Assignment Prompt: Present its pseudocode. (Pseudocode is welcome in the report; Python code is not.)}
     \subsection*{Pseudocode for Akima Interpolation}
     \begin{enumerate}
