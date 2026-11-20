@@ -110,70 +110,6 @@
       \verb https://www.hgiworld.com/wp-content/uploads/Automated-Leak-Detection-of-Buried-Tanks-At-Hanford.pdf
       \endverb
     \endentry
-    \entry{wikipediaAkima}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=c2897d4738d8fd643743ca427344b1f3}{%
-           family={Contributors},
-           familyi={C\bibinitperiod},
-           given={Wikipedia},
-           giveni={W\bibinitperiod}}}%
-      }
-      \strng{namehash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{fullhash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{fullhashraw}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{bibnamehash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{authorbibnamehash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{authornamehash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{authorfullhash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{authorfullhashraw}{c2897d4738d8fd643743ca427344b1f3}
-      \field{extraname}{1}
-      \field{sortinit}{C}
-      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{Wikipedia, The Free Encyclopedia}
-      \field{title}{Akima Interpolation}
-      \field{year}{2024}
-      \true{nocite}
-      \verb{urlraw}
-      \verb https://en.wikipedia.org/wiki/Akima_interpolation
-      \endverb
-      \verb{url}
-      \verb https://en.wikipedia.org/wiki/Akima_interpolation
-      \endverb
-    \endentry
-    \entry{wikipediaPCHIP}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=c2897d4738d8fd643743ca427344b1f3}{%
-           family={Contributors},
-           familyi={C\bibinitperiod},
-           given={Wikipedia},
-           giveni={W\bibinitperiod}}}%
-      }
-      \strng{namehash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{fullhash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{fullhashraw}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{bibnamehash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{authorbibnamehash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{authornamehash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{authorfullhash}{c2897d4738d8fd643743ca427344b1f3}
-      \strng{authorfullhashraw}{c2897d4738d8fd643743ca427344b1f3}
-      \field{extraname}{2}
-      \field{sortinit}{C}
-      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{Wikipedia, The Free Encyclopedia}
-      \field{title}{Monotone Cubic Interpolation}
-      \field{year}{2024}
-      \true{nocite}
-      \verb{urlraw}
-      \verb https://en.wikipedia.org/wiki/Monotone_cubic_interpolation
-      \endverb
-      \verb{url}
-      \verb https://en.wikipedia.org/wiki/Monotone_cubic_interpolation
-      \endverb
-    \endentry
     \entry{FAKHOURI2026104232}{article}{}{}
       \name{author}{3}{}{%
         {{hash=a9c003c00ef9a9db18b09e6b860c0f91}{%
@@ -296,73 +232,36 @@
       \verb https://doi.org/10.1137/0905021
       \endverb
     \endentry
-    \entry{GeierGithub}{misc}{}{}
+    \entry{mediumsavitzkygolay}{misc}{}{}
       \name{author}{1}{}{%
-        {{hash=d747d219bd1d7019668b2219cf5f8bb2}{%
-           family={Geier},
-           familyi={G\bibinitperiod},
-           given={Matthias},
-           giveni={M\bibinitperiod}}}%
+        {{hash=b7493afd73ebdcb10c760520b5232467}{%
+           family={Konstantinovsky},
+           familyi={K\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod}}}%
       }
-      \list{publisher}{1}{%
-        {GitHub}%
-      }
-      \strng{namehash}{d747d219bd1d7019668b2219cf5f8bb2}
-      \strng{fullhash}{d747d219bd1d7019668b2219cf5f8bb2}
-      \strng{fullhashraw}{d747d219bd1d7019668b2219cf5f8bb2}
-      \strng{bibnamehash}{d747d219bd1d7019668b2219cf5f8bb2}
-      \strng{authorbibnamehash}{d747d219bd1d7019668b2219cf5f8bb2}
-      \strng{authornamehash}{d747d219bd1d7019668b2219cf5f8bb2}
-      \strng{authorfullhash}{d747d219bd1d7019668b2219cf5f8bb2}
-      \strng{authorfullhashraw}{d747d219bd1d7019668b2219cf5f8bb2}
-      \field{sortinit}{G}
-      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \strng{namehash}{b7493afd73ebdcb10c760520b5232467}
+      \strng{fullhash}{b7493afd73ebdcb10c760520b5232467}
+      \strng{fullhashraw}{b7493afd73ebdcb10c760520b5232467}
+      \strng{bibnamehash}{b7493afd73ebdcb10c760520b5232467}
+      \strng{authorbibnamehash}{b7493afd73ebdcb10c760520b5232467}
+      \strng{authornamehash}{b7493afd73ebdcb10c760520b5232467}
+      \strng{authorfullhash}{b7493afd73ebdcb10c760520b5232467}
+      \strng{authorfullhashraw}{b7493afd73ebdcb10c760520b5232467}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://github.com/AudioSceneDescriptionFormat/splines/blob/0.3.3-26-g03548ed/doc/euclidean/piecewise-monotone.ipynb}}
-      \field{note}{GitHub repository, commit 03548ed}
-      \field{title}{Piecewise Monotone Interpolation}
+      \field{howpublished}{The Pythoneers, Medium}
+      \field{month}{7}
+      \field{note}{Accessed: 2026-11-17}
+      \field{title}{Introduction to the {Savitzky-Golay} Filter: A Comprehensive Guide (Using {Python})}
       \field{year}{2024}
-      \true{nocite}
-    \endentry
-    \entry{NASAhuynh1991}{report}{}{}
-      \name{author}{1}{}{%
-        {{hash=10d8e08b50adfcc300a1767b05bbced1}{%
-           family={Huynh},
-           familyi={H\bibinitperiod},
-           given={Hung\bibnamedelima T.},
-           giveni={H\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
-      }
-      \list{institution}{2}{%
-        {National Aeronautics}%
-        {Space Administration, Lewis Research Center}%
-      }
-      \list{location}{1}{%
-        {Cleveland, Ohio}%
-      }
-      \strng{namehash}{10d8e08b50adfcc300a1767b05bbced1}
-      \strng{fullhash}{10d8e08b50adfcc300a1767b05bbced1}
-      \strng{fullhashraw}{10d8e08b50adfcc300a1767b05bbced1}
-      \strng{bibnamehash}{10d8e08b50adfcc300a1767b05bbced1}
-      \strng{authorbibnamehash}{10d8e08b50adfcc300a1767b05bbced1}
-      \strng{authornamehash}{10d8e08b50adfcc300a1767b05bbced1}
-      \strng{authorfullhash}{10d8e08b50adfcc300a1767b05bbced1}
-      \strng{authorfullhashraw}{10d8e08b50adfcc300a1767b05bbced1}
-      \field{sortinit}{H}
-      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{month}{3}
-      \field{number}{NASA-TM-103789}
-      \field{title}{Accurate Monotone Cubic Interpolation}
-      \field{type}{techreport}
-      \field{year}{1991}
-      \true{nocite}
       \verb{urlraw}
-      \verb https://ntrs.nasa.gov/api/citations/19910011517/downloads/19910011517.pdf
+      \verb https://medium.com/pythoneers/introduction-to-the-savitzky-golay-filter-a-comprehensive-guide-using-python-b2dd07a8e2ce
       \endverb
       \verb{url}
-      \verb https://ntrs.nasa.gov/api/citations/19910011517/downloads/19910011517.pdf
+      \verb https://medium.com/pythoneers/introduction-to-the-savitzky-golay-filter-a-comprehensive-guide-using-python-b2dd07a8e2ce
       \endverb
     \endentry
     \entry{Sayyad2026Interpolation}{misc}{}{}
@@ -391,35 +290,6 @@
       \field{title}{Interpolation: The Ideas Behind the Code: Lines, polynomials, splines, and shape preservation}
       \field{year}{2026}
       \field{dateera}{ce}
-    \endentry
-    \entry{scikitLearnMonotonicConstraints}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=2ad72e574157d613a63fe8732cf468a8}{%
-           family={{scikit-learn developers}},
-           familyi={s\bibinitperiod}}}%
-      }
-      \strng{namehash}{2ad72e574157d613a63fe8732cf468a8}
-      \strng{fullhash}{2ad72e574157d613a63fe8732cf468a8}
-      \strng{fullhashraw}{2ad72e574157d613a63fe8732cf468a8}
-      \strng{bibnamehash}{2ad72e574157d613a63fe8732cf468a8}
-      \strng{authorbibnamehash}{2ad72e574157d613a63fe8732cf468a8}
-      \strng{authornamehash}{2ad72e574157d613a63fe8732cf468a8}
-      \strng{authorfullhash}{2ad72e574157d613a63fe8732cf468a8}
-      \strng{authorfullhashraw}{2ad72e574157d613a63fe8732cf468a8}
-      \field{sortinit}{s}
-      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{scikit-learn documentation}
-      \field{title}{Monotonic Constraints}
-      \field{year}{2025}
-      \true{nocite}
-      \verb{urlraw}
-      \verb https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html
-      \endverb
-      \verb{url}
-      \verb https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html
-      \endverb
     \endentry
   \enddatalist
 \endrefsection

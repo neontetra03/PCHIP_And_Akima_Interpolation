@@ -180,6 +180,9 @@
     PCHIP is the wrong choice for interpolating the data in figure \ref{fig:hgi} because the monotonicty condition would smooth out the highly sensitive local oscillations.
     The interpolated curve would eventually follow some general trend to indicate a leak, but effective nuclear waste management depends on time sensitive reporting.
 
+    NOTE: The HRR LDM System uses auto point-to-point straight interpolation when there are gaps in the data. This is handled by the AutoPro Software and it takes the value before and after the gap, the count of missing data a, divides
+    the difference between gap and the count and does a linear addition or subtraction to interpolate the missing data.
+
     Another common source of noise is sporadic spikes from lightning due to unique geogaraphy around the site.
     The PCHIP method uses a two-point mean, so a sudden steep hike would translate into the interpolation and trigger a false positive alarm.
 
