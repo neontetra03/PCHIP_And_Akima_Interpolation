@@ -1,8 +1,8 @@
-\documentclass[12pt]{article}
+\documentclass[11.5pt]{article}
 \usepackage[margin=0.75in]{geometry}
-\usepackage{setspace}
-\singlespacing
-\usepackage[skip=0.5\baselineskip]{parskip}
+% \usepackage{setspace}
+% \singlespacing
+\usepackage{parskip}
 \usepackage{enumitem}
 % Removes extra space before, inside, and after all lists
 \setlist[itemize]{nosep, topsep=0pt, partopsep=0pt} % Restricted to itemize so biblatex doesn't crash
@@ -26,9 +26,21 @@
 \usepackage{titling}
 \usepackage[hidelinks]{hyperref}
 
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+% \setlength{\textfloatsep}{8pt plus 2pt minus 2pt} % Top/bottom float to text
+% \setlength{\intextsep}{8pt plus 2pt minus 2pt}    % Inline [h]/[H] float to text
+% \setlength{\floatsep}{8pt plus 2pt minus 2pt}     % Space between two floats
+
+% \makeatletter
+% \renewcommand\section{\@startsection{section}{1}{\z@}%
+%   {0.8ex \@plus .2ex}% space before (negative suppresses first-paragraph indent)
+%   {0.8ex \@plus .2ex}%                  space after
+%   {\normalfont\Large\bfseries}}
+% \makeatother
 
 % Removes extra space before, inside, and after all lists
-% \setlist{nosep, topsep=0pt, partopsep=0pt}
+\setlist{nosep, topsep=0pt, partopsep=0pt}
 
 \setlength{\droptitle}{-2.0em}
 \pretitle{\begin{center}\LARGE}
@@ -49,7 +61,7 @@
 \maketitle
 \begin{figure}[h]
   \centering
-  \includegraphics[width=\textwidth]{Figures/title.png}
+  \includegraphics[width=0.85\textwidth]{Figures/title.png}
   \caption{Plot of monotone dataset in Table~\eqref{tab:dataset} using two methods of interpolation.}
 \end{figure}
 \section*{INTRODUCTION}
@@ -60,10 +72,13 @@
         but they differ in over/under-shooting the exact dataset's behavior at known points. \cite{Sayyad2026Interpolation}
     \subsection*{Goal}
         The goal of this project is to implement PCHIP and Akima interpolation methods in Python
-        and compare their results with existing library functions. By testing both methods on different datasets, we
-        can examine their accuracy, efficiency, and behavior between known points.
+        and compare their results with existing library functions.
+    \subsection*{AI Disclosure}
+        AI, more specifically Gemini and ChatGPT, were used purely as research tools to help understand the mathematical concepts behind the interpolation methods discussed in this report, locate sources, and understand syntax.
+        The code is entirely the work of the respective authors other than automatic debugging processes with Github Copilot.
+        % AI was not made aware of any logistics regarding the Project, nor were any documents directly fed to it.
 \section*{PIECEWISE CUBIC HERMITE INTERPOLATING POLYNOMIAL}
-    The PCHIP method partitions a given dataset $I =[x_0, x_1, x_3, ..., x_n]$ into $n$ amount of sub-intervals and constructs a unique cubic polynomial $p_i(x)$ curve on each sub-interval.
+    The PCHIP method partitions a given dataset $I =[x_0, x_1, x_2, ..., x_n]$ into $n$ amount of sub-intervals and constructs a unique cubic polynomial $p_i(x)$ curve on each sub-interval.
     \begin{equation}
     p_i(x) = f_i(x)~H_1 + h~d_i~H_2 + f_{i+1}~H_3 + h~d_{i+1}~H_4
     \label{eq:px}
@@ -86,34 +101,29 @@
     This project uses the original Monotonicity Circle of radius $3$ to establish the bounds.
     Fritsch and Butland published a simpler formula in 1984 which negates Figure~\eqref{fig:PCHIP_Interpolation} comparing the two monotonicity constraints. \cite{FritschButland1984}.
 
-    The three main stages of this method are calculating the secant slope of a sub-interval, averaging the slopes into a tangent vector at each interior endpoint and constraining all nodal derivatives to prevent oscillation.
-    The linear secant slope between a pair of endpoints is calculated with the standard formula $\Delta_i = \frac{f_{i+1} - f_i}{h_i}$.
-    For each interior endpoint, the initial tangent slope $d_i$ is based on the adjoining secant slopes.
+    The three main stages of this method are calculating the slope of a sub-interval, averaging the slopes into a tangent vector at each interior endpoint and constraining all nodal derivatives to prevent oscillation.
     The PCHIP method includes a weighted average formula to bias $d_i$ towards the wider segment.
     Even so, if a preceding secant was much steeper than the succeeding secant (or vice versa), the tangent slope will not trend accurately to the exact data.
-
     \subsection*{Pseudocode for PCHIP Interpolation}
-
     Our PCHIP Interpolation Object-Oriented Program is organized by classes, their corresponding functions, and their results stored as arrays in the class object.
     % For this project, we evaluated the benchmark monotone dataset from the Fritsch-Carlson paper. \cite{FritschCarlson1980}
     \begin{table}[H]
     \begin{tabular}{c c c c c c c c c c c c c c c c}
     Independent Variable &I&:&[&0,&2,&3,&5,&6,&8,&9,&11,&12,&14,&15&]\\
-    Dependent Variable &F&:&[&0,&1,&2,&3,&4,&5,&6,&7,&8,&9,&10&]
+    Dependent Variable &F&:&[&10,&10,&10,&10,&10,&10,&10.5,&15,&50,&60,&85&]
     \end{tabular}
-    \caption{Fritsch-Carlson benchmark monotone dataset. \cite{FritschCarlson1980}} \label{tab:dataset}
+    \caption{Fritsch-Carlson benchmark monotone dataset. \cite{FritschCarlson1980}}
+    \label{tab:dataset}
     \end{table}
         \textbf{Partition:} This class defines given data \verb|I|, \verb|F| as a pair of arrays and finds all the sub-intervals.
-
-        % \textbf{PCHIP\_Interpolation:} Using the information in the object \verb|exact_data|, this class uses two functions to normalize the piecewise slope at each point.
+        \textbf{PCHIP\_Interpolation:} Using the information in the object \verb|exact_data|, this class uses two functions to normalize the piecewise slope at each point.
             \begin{itemize}
                 \item The \verb|initialize_derivatives| function first computes the secant slopes, storing the values in the array \verb|delta|.
                 The array \verb|d| represents a nodal derivative for each interior endpoint.
                 \item The \verb|monotonocity_set| function clamps the slope of each tangent vector to fit radius 3. For flat intervals where $d=0.0$ or smooth intervals where \verb|d|$/$\verb|delta|$~<0$, the function clamps the tangent slope to \verb|d| $=0.0$.
-                Otherwise, the tangent slope of each interior endpoint is compared to the slope of the sub-interval.
                 The variable \verb|alpha| represents a ratio of the righthand tangent over the secant slope, and \verb|beta| represents the left.
                 The magnitude of the resultant vector for these two values should be less than 9 to fit in the Monotonicity set.
-                For sub-intervals where the interpolation would violate the monotonicity condition, the left and right tangent slopes are scaled down by a factor of 3.
+                For sub-intervals where the interpolation would violate the monotonicity condition, the left and right tangent slopes are scaled down by a factor of 3 \cite{NASAhuynh1991}.
                 % The corrected tangent slopes replace extreme initial slopes in the array \verb|d|.
             \end{itemize}
 
@@ -124,68 +134,34 @@
         \end{itemize}
 
         \textbf{Plot:} This class receives the values stored in the \verb|exact_data| and \verb|hermite| functions to plot the exact data, the interpolation curve, and the given interpolant point.
-        \subsection*{COMPARISON OF INTERPOLATION WITH SCIPY LIBRARY FUNCTION}
-        To verify the accuracy of our PCHIP implementation, we compared its results with the SciPy library's PCHIP interpolator.
-        We used the same benchmark dataset and evaluated both implementations at several points within the interpolation range.
-        On a flat interval $x=2.5$ in Test Case 1, both our implementation and the library returned the same interpolated value of $10.0$ because the nodal derivatives $d_i \rightarrow  0.0$.
-        On the steep ($x=10$) interval in Test Case 2, our implementation differed to the library version by a $~5.35\%$ difference due to the tangent slope calculations.
+        \subsection*{Comparison with SciPy Library}
+        We used the same benchmark dataset and evaluated several points within the interpolation range with our PCHIP program and the Python library.
+        On a flat interval in Test Case 1, both our implementation and the library returned the same interpolated value of because the nodal derivatives $d_i \rightarrow  0.0$.
+        On the steep ($x=10$) interval in Test Case 2, our implementation differed to the library version by a $5.35\%$ difference due to the tangent slope calculations.
         A similar discrepancy in Case 3 further illustrates the PCHIP method's proclivity to ``wiggle'' on steep intervals.
-        The Akima interpolation method uses weighted harmonic mean limiting defined in Eq.~\eqref{eq:weights} to refine piecewise interpolation results.
         \begin{figure}[H]
             \centering
             \includegraphics[width=\linewidth]{Figures/pchip_verification.png}
             \caption{Examples of how using the Monotonicity Circle vs. Weighted Harmonic Mean Limiter varies the interpolated curve.}
             \label{fig:PCHIP_Interpolation}
         \end{figure}
-    \newpage
-    \subsection*{USE CASE: BEST PRACTICE FOR INTERPOLATION IN DATA PROCESSING}
-
-    \begin{wrapfigure}{r}{0.5\textwidth}
-        \centering
-        % \vspace{-\baselineskip}
-        \includegraphics[width=\linewidth]{Figures/bonus.png}
-        \caption{Raw data contains gaps and noise \cite{hgi2011}.}
-        \label{fig:hgi}
-
-    \end{wrapfigure}
-    The Hanford Site Leak Detection Monitoring (LDM) Project in Eastern Washington State uses underground electrode arrays to detect leaks in underground nuclear waste tanks \cite{hgi2011}.
-    PCHIP is the wrong choice for interpolating the data in figure \eqref{fig:hgi} because the monotonicity condition would smooth out the highly sensitive local oscillations.
-    The interpolated curve would eventually follow some general trend to indicate a leak, but effective nuclear waste management depends on time sensitive reporting.
-
-    % NOTE: The HRR LDM System uses auto point-to-point straight interpolation when there are gaps in the data. This is handled by the AutoPro Software and it takes the value before and after the gap, the count of missing data a, divides
-    % the difference between gap and the count and does a linear addition or subtraction to interpolate the missing data.
-    Another common source of noise is sporadic spikes from lightning due to unique geography around the site.
-    The PCHIP method uses a two-point mean, so a sudden steep hike would translate into the interpolation and trigger a false positive alarm.
-
-    A combination of interpolation methods, such as Akima interpolation and Savitsky-Golay filters, would be the best approach in this use-case \cite{mediumsavitzkygolay}.
-    Industrial software such as AutoPRO can calculate a 27+ point harmonic mean, but the computational cost $O(n)$ of running the formula increases with each additional point $n$.
-    Designing an interpolation processing system will always involve a tradeoff between algorithmic capability and computational power.
-    Although the exact methodology is not public knowledge, the scientists and engineers monitoring the nuclear waste can deliver real time reports with greater accuracy and frequency thanks to mathematical interpolation algorithms.
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=\linewidth]{Figures/hgi_processed.png}
-        \caption{Positive verification of interpolation methods (using monotone exact data) from a field test \cite{hgi2011}.}
-        \label{fig:hgi_2}
-    \end{figure}
-
-\newpage
 \section*{AKIMA PIECEWISE CUBIC INTERPOLATION} \label{sec:AKIMA}
     % \subsection{Assignment Prompt: Explain in your own words how the method works, and cite your sources.}
     Akima interpolation is a piecewise cubic interpolation method developed by Hiroshi Akima in 1970. Similar to PCHIP, the
     method divides a given dataset into sub-intervals and constructs a cubic polynomial on each interval. However, instead of
     constraining the tangent slopes to preserve monotonicity, Akima interpolation estimates the derivative at each data point
     using a weighted average of neighboring slopes. This allows the interpolated curve to remain smooth while reducing unwanted
-    oscillations caused by sudden changes in the data. [1]
+    oscillations caused by sudden changes in the data \cite{akima1970}.
 
     The first step is to calculate the linear secant slope between each pair of consecutive data points.
+    % \begin{equation}
+    %     m_i=\frac{f_{i+1}-f_i}{x_{i+1}-x_i}
+    %     \label{eq:linear_secant_slope}
+    % \end{equation}
+    % Where \(m_i\) represents the slope of the sub-interval between \(x_i\) and \(x_{i+1}\).
+    The method then uses the slopes of neighboring intervals to estimate the tangent derivative \(d_i\) at each data point.
     \begin{equation}
-        m_i=\frac{f_{i+1}-f_i}{x_{i+1}-x_i}
-        \label{eq:linear_secant_slope}
-    \end{equation}
-    Where \(m_i\) represents the slope of the sub-interval between \(x_i\) and \(x_{i+1}\). The method then uses the slopes of
-    neighboring intervals to estimate the tangent derivative \(d_i\) at each data point.
-    \begin{equation}
-        m_i=\frac{f_{i+1}-f_i}{x_{i+1}-x_i}
+        d_i=\frac{w_1m_{i-1}+w_2m_i}{w_1+w_2}
         \label{eq:tangent_derivative}
     \end{equation}
     Where the weights are defined as:
@@ -205,20 +181,19 @@
     \end{equation}
     Where \(a_i,b_i,c_i,\) and \(d_i^*\) are the polynomial coefficients calculated using the known data points and estimated tangent
     derivatives. The resulting piecewise polynomial passes through the original data points while maintaining a continuous first
-    derivative across the intervals. [1]
-
+    derivative across the intervals \cite{akima1970}.
     \subsection*{Pseudocode for Akima Interpolation}
         Our Akima Interpolation Program is organized into loops and arrays
         that calculate the necessary slopes, generate the polynomial
         coefficients, and evaluate the interpolated function. For this
         project, we used a non-monotone dataset containing 10 known data points.
 
-        % \noindent
-        \textbf{Initialize Arrays:} Define the given data points
-        $x,y$ as a pair of arrays and initialize the storage arrays
-        for the linear slopes, tangent derivatives, and polynomial coefficients.
+        % % \noindent
+        % \textbf{Initialize Arrays:} Define the given data points
+        % $x,y$ as a pair of arrays and initialize the storage arrays
+        % for the linear slopes, tangent derivatives, and polynomial coefficients.
 
-        % \noindent
+        % % \noindent
         \textbf{Akima Interpolation:} Using the given data points,
         the program uses three main loops to construct the piecewise
         cubic interpolation polynomials.
@@ -250,7 +225,7 @@
         polynomial along with the original data points to display
         the resulting Akima interpolation curve.
 
-    \subsection*{COMPARISON OF INTERPOLATION WITH SCIPY LIBRARY FUNCTION}
+    \subsection*{Comparison with SciPy Library}
     To verify the accuracy of our Akima implementation, we compared its results with the SciPy library's Akima interpolator.
     Three test functions were used: a sinusoidal function, an exponential decay function, and the Runge function. Each function
     was evaluated at 300 points and compared with both the library implementation and the exact analytical solution.
@@ -266,15 +241,42 @@
         \label{fig:akima_comparison}
     \end{figure}
 \newpage
+\section*{USE CASE FOR INTERPOLATION IN DATA PROCESSING}
+
+    \begin{wrapfigure}{r}{0.5\textwidth}
+        \centering
+        % \vspace{-\baselineskip}
+        \includegraphics[width=\linewidth]{Figures/bonus.png}
+        \caption{Raw data contains gaps and noise \cite{hgi2011}.}
+        \label{fig:hgi}
+
+    \end{wrapfigure}
+    The Hanford Site Leak Detection Monitoring (LDM) Project in Eastern Washington State uses underground electrode arrays to detect leaks in underground nuclear waste tanks \cite{hgi2011}.
+    PCHIP is the wrong choice for interpolating the data in figure \eqref{fig:hgi} because the monotonicity condition would smooth out the highly sensitive local oscillations.
+    The interpolated curve would eventually follow some general trend to indicate a leak, but effective nuclear waste management depends on time sensitive reporting.
+
+    % NOTE: The HRR LDM System uses auto point-to-point straight interpolation when there are gaps in the data. This is handled by the AutoPro Software and it takes the value before and after the gap, the count of missing data a, divides
+    % the difference between gap and the count and does a linear addition or subtraction to interpolate the missing data.
+    Another common source of noise is sporadic spikes from lightning due to unique geography around the site.
+    The PCHIP method uses a two-point mean, so a sudden steep hike would translate into the interpolation and trigger a false positive alarm.
+
+    A combination of interpolation methods, such as Akima interpolation and Savitsky-Golay filters, would be the best approach in this use-case \cite{mediumsavitzkygolay}.
+    Industrial software such as AutoPRO can calculate a 27+ point harmonic mean, but the computational cost $O(n)$ of running the formula increases with each additional point $n$.
+    Designing an interpolation processing system will always involve a tradeoff between algorithmic capability and computational power.
+    Although the exact methodology is not public knowledge, the scientists and engineers monitoring the nuclear waste can deliver real time reports with greater accuracy and frequency thanks to mathematical interpolation algorithms.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{Figures/hgi_processed.png}
+        \caption{Positive verification of interpolation methods (using monotone exact data) from a field test \cite{hgi2011}.}
+        \label{fig:hgi_2}
+    \end{figure}
+
+\newpage
 
 % \nocite{*}
 \printbibliography
 % \href{../References/interpolation_ideas.pdf}{* File available in Repository References/Interpolation Ideas}
-\section*{AI Disclosure}
-    AI, more specifically Gemini and ChatGPT, were used purely as research tools to help understand the
-    mathematical concepts behind the interpolation methods discussed in this report, locate sources, and understand syntax. AI was not
-    made aware of any logistics regarding the Project, nor were any documents directly fed to it. The code is entirely the
-    work of their respective authors.
+
 \section*{Author Contributions}
 
   \begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
