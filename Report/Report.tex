@@ -56,7 +56,7 @@
         Interpolation is estimating the value of a point between the known points of a dataset.
         A real-world application of interpolation algorithms is post-collection processing to interpolate gaps in field data.
 
-        Both PCHIP and AKIMA interpolation methods create a piecewise cubic polynomial function,
+        Both PCHIP and Akima interpolation methods create a piecewise cubic polynomial function,
         but they differ in over/under-shooting the exact dataset's behavior at known points. \cite{Sayyad2026Interpolation}
     \subsection*{Goal}
         The goal of this project is to implement PCHIP and Akima interpolation methods in Python
@@ -129,7 +129,7 @@
         On a flat interval $x=2.5$ in Test Case 1, both our implementation and the library returned the same interpolated value of $10.0$ because the nodal derivatives $d_i \rightarrow  0.0$.
         On the steep ($x=10$) interval in Test Case 2, our implementation differed to the library version by a $~5.35\%$ difference due to the tangent slope calculations.
         A similar discrepancy in Case 3 further illustrates the the PCHIP method's proclivity to ``wiggle'' on steep intervals.
-        THe AKIMA interpolation method uses weighted harmonic mean limiting defined in Eq.~\eqref{eq:weights} to refine peicewise interpolation results.
+        THe Akima interpolation method uses weighted harmonic mean limiting defined in Eq.~\eqref{eq:weights} to refine peicewise interpolation results.
         \begin{figure}[H]
             \centering
             \includegraphics[width=\linewidth]{Figures/pchip_verification.png}
@@ -156,7 +156,7 @@
     Another common source of noise is sporadic spikes from lightning due to unique geogaraphy around the site.
     The PCHIP method uses a two-point mean, so a sudden steep hike would translate into the interpolation and trigger a false positive alarm.
 
-    A combination of interpolation methods, such as AKIMA interpolation and Savitsky-Golay filters, would be the best approach in this use-case \cite{mediumsavitzkygolay}.
+    A combination of interpolation methods, such as Akima interpolation and Savitsky-Golay filters, would be the best approach in this use-case \cite{mediumsavitzkygolay}.
     Industrial software such as AutoPRO can calculate a 27+ point harmonic mean, but the computational cost $O(n)$ of running the formula increases with each additional point $n$.
     Designing an interpolation processing system will always involve a tradeoff between algorithmic capability and computational power.
     Although the exact methodology is not public knowledge, the scientists and engineers monitoring the nuclear waste can deliver real time reports with greater accuracy and frequency thanks to mathematical interpolation algorithms.
@@ -281,9 +281,9 @@
     \textbf{Toma Ara} & \textbf{Brenden Clapp} \\
     \hline
     Introduction & Implementation Review \\
-    PCHIP Information & AKIMA Information \\
-    PCHIP Python Code & AKIMA Python Code \\
-    PCHIP PseudoCode & AKIMA PseudoCode \\
+    PCHIP Information & Akima Information \\
+    PCHIP Python Code & Akima Python Code \\
+    PCHIP PseudoCode & Akima PseudoCode \\
 
     Applications Comparison &  AI Disclosure \\
 
