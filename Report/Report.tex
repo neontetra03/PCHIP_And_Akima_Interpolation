@@ -176,7 +176,7 @@
 
     Once the tangent derivatives have been calculated, a cubic polynomial is constructed for each sub-interval.
     \begin{equation}
-        p_i(x)=a_i+b_i(x-x_i)+c_i(x-x_i)^2+d_i^*(x-x_i)^3
+        p_i(x)=a_i+b_i(x-x_i)+c_i(x-x_i)^2+d_i(x-x_i)^3
         \label{eq:cubic_polynomial}
     \end{equation}
     Where \(a_i,b_i,c_i,\) and \(d_i^*\) are the polynomial coefficients calculated using the known data points and estimated tangent
@@ -203,24 +203,26 @@
             between each pair of consecutive data points, storing
             the values in the array $m$.
 
-            \item The second loop estimates the tangent derivatives
-            at each data point, storing the values in the array $s$.
-            For interior points, a weighted average of neighboring
-            secant slopes is used. Separate conditions estimate
-            the derivatives near the endpoints of the dataset.
+            \item Before calculating the tangent derivatives, the program 
+            extends the secant slopes beyond both endpoints of the dataset 
+            to account for boundary behavior.
+
+            \item The second loop estimates the tangent derivatives at each data point, 
+            storing the values in the array s. A weighted average of neighboring secant slopes is 
+            used, with a separate condition for cases where the sum of the weights is zero.
 
             \item The third loop uses the linear slopes and tangent
             derivatives to calculate the polynomial coefficients
             $a,b,c,d$ for each sub-interval.
+
         \end{itemize}
 
         \noindent
-        \textbf{Polynomial Evaluation:} Using the calculated
-        coefficients, the program generates 10 equally spaced points
-        within each sub-interval and evaluates the corresponding
-        cubic polynomial.
-
+        \textbf{Polynomial Evaluation:} The program generates equally spaced evaluation points 
+        across the domain of each dataset. The fourth loop determines the corresponding sub-interval 
+        for each evaluation point and evaluates the cubic polynomial using the calculated coefficients.
         \noindent
+        
         \textbf{Plot:} The program plots each piecewise cubic
         polynomial along with the original data points to display
         the resulting Akima interpolation curve.
