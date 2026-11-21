@@ -80,7 +80,7 @@
 \section*{PIECEWISE CUBIC HERMITE INTERPOLATING POLYNOMIAL}
     The PCHIP method partitions a given dataset $I =[x_0, x_1, x_2, ..., x_n]$ into $n$ amount of sub-intervals and constructs a unique cubic polynomial $p_i(x)$ curve on each sub-interval.
     \begin{equation}
-    p_i(x) = f_i(x)~H_1 + h~d_i~H_2 + f_{i+1}~H_3 + h~d_{i+1}~H_4
+    p_i(x) = f_i~H_1 + h_i~d_i~H_2 + f_{i+1}~H_3 + h_i~d_{i+1}~H_4
     \label{eq:px}
     \end{equation}
     Where $i$ denotes the lower endpoint of a sub-interval, $f_i$ is the exact data value, $d_i$ is the tangent slope at the node (or, point).
@@ -135,7 +135,7 @@
 
         \textbf{Plot:} This class receives the values stored in the \verb|exact_data| and \verb|hermite| functions to plot the exact data, the interpolation curve, and the given interpolant point.
         \subsection*{Comparison with SciPy Library}
-        We used the same benchmark dataset and evaluated several points within the interpolation range with our PCHIP program and the Python library.
+        We used the same benchmark dataset and evaluated several points within the interpolation range with our PCHIP program and the SciPy library \cite{virtanen2020scipy}.
         On a flat interval in Test Case 1, both our implementation and the library returned the same interpolated value of because the nodal derivatives $d_i \rightarrow  0.0$.
         On the steep ($x=10$) interval in Test Case 2, our implementation differed to the library version by a $5.35\%$ difference due to the tangent slope calculations.
         A similar discrepancy in Case 3 further illustrates the PCHIP method's proclivity to ``wiggle'' on steep intervals.
@@ -226,7 +226,7 @@
         the resulting Akima interpolation curve.
 
     \subsection*{Comparison with SciPy Library}
-    To verify the accuracy of our Akima implementation, we compared its results with the SciPy library's Akima interpolator.
+    To verify the accuracy of our Akima implementation, we compared its results with the SciPy library's Akima interpolator \cite{virtanen2020scipy}.
     Three test functions were used: a sinusoidal function, an exponential decay function, and the Runge function. Each function
     was evaluated at 300 points and compared with both the library implementation and the exact analytical solution.
 
