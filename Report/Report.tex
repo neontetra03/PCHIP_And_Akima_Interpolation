@@ -61,7 +61,7 @@
 \maketitle
 \begin{figure}[h]
   \centering
-  \includegraphics[width=0.85\textwidth]{Figures/title.png}
+  \includegraphics[width=0.85\textwidth]{../Final_Code/Figures/title.png}
   \caption{Plot of monotone dataset in Table~\eqref{tab:dataset} using two methods of interpolation.}
 \end{figure}
 \section*{INTRODUCTION}
@@ -141,7 +141,7 @@
         A similar discrepancy in Case 3 further illustrates the PCHIP method's proclivity to ``wiggle'' on steep intervals.
         \begin{figure}[H]
             \centering
-            \includegraphics[width=\linewidth]{Figures/pchip_verification.png}
+            \includegraphics[width=\linewidth]{../Final_Code/Figures/pchip_verification.png}
             \caption{Examples of how using the Monotonicity Circle vs. Weighted Harmonic Mean Limiter varies the interpolated curve.}
             \label{fig:PCHIP_Interpolation}
         \end{figure}
@@ -203,12 +203,12 @@
             between each pair of consecutive data points, storing
             the values in the array $m$.
 
-            \item Before calculating the tangent derivatives, the program 
-            extends the secant slopes beyond both endpoints of the dataset 
+            \item Before calculating the tangent derivatives, the program
+            extends the secant slopes beyond both endpoints of the dataset
             to account for boundary behavior.
 
-            \item The second loop estimates the tangent derivatives at each data point, 
-            storing the values in the array s. A weighted average of neighboring secant slopes is 
+            \item The second loop estimates the tangent derivatives at each data point,
+            storing the values in the array s. A weighted average of neighboring secant slopes is
             used, with a separate condition for cases where the sum of the weights is zero.
 
             \item The third loop uses the linear slopes and tangent
@@ -218,11 +218,11 @@
         \end{itemize}
 
         \noindent
-        \textbf{Polynomial Evaluation:} The program generates equally spaced evaluation points 
-        across the domain of each dataset. The fourth loop determines the corresponding sub-interval 
+        \textbf{Polynomial Evaluation:} The program generates equally spaced evaluation points
+        across the domain of each dataset. The fourth loop determines the corresponding sub-interval
         for each evaluation point and evaluates the cubic polynomial using the calculated coefficients.
         \noindent
-        
+
         \textbf{Plot:} The program plots each piecewise cubic
         polynomial along with the original data points to display
         the resulting Akima interpolation curve.
@@ -237,7 +237,7 @@
     changes in slope. By comparing the resulting curves, we can determine how closely our implementation follows the library version and how accurately both methods approximate the original functions.
     \begin{figure}[htbp]
         \centering
-        \includegraphics[width=\textwidth]{Figures/akima_verification.png}
+        \includegraphics[width=\textwidth]{../Final_Code/Figures/akima_verification.png}
         \caption{Comparison of the Akima interpolation implementation and
         SciPy's Akima interpolator for three test cases.}
         \label{fig:akima_comparison}
