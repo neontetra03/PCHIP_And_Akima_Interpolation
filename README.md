@@ -1,11 +1,16 @@
 # PCHIP And Akima Interpolation
 **Program Efficiency Analysis in Python**
 
-Authors: Brenden Clapp and Toma Ara
-
-This joint project will have three parts, the code, the report and a poster/presentation.
+This project will have three parts, the code, the report and a poster/presentation.
 
 The report will explain and demonstrate mathematical interpolation techniques in Python with a focus on PCHIP and Akima method efficiency in engineering use-case.
+
+# AUTHOR CONTRIBUTION STATEMENT
+
+Brenden Clapp wrote the Akima code.
+Toma Are wrote the PCHIP code. 
+
+Both parties worked in tandem to write the helper code for plotting figures, update the Github Repository and design the poster.
 
 # AI USE DISCLOSURE
 
